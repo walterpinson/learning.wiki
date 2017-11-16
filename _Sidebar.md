@@ -5,12 +5,12 @@
 ## Current State Analysis
 
 * [Overview](Current-Overview)
-* [Platforms & Languages](current-state-analysis/platforms-and-languages.md)
-* [Distinct Applications List](current-state-analysis/distinct-applications-list.md)
+* [Platforms & Languages](Current-Platforms-And-Languages)
+* [Distinct Applications List](Current-Distinct-Applications-List)
 
 ## Futures
 
-* [Overview](futures/overview.md)
-* [Naming Conventions](futures/naming-conventions.md)
-* [Architecture & Design Philosophy](futures/architecture-and-design-philosophy.md)
-* [Logical Architecture](futures/logical-architecture.md)
+* [Overview](Futures-Overview)
+* [Naming Conventions](Futures-Naming-Conventions)
+* [Architecture & Design Philosophy](Futures-Architecture-And-Design-Philosophy)
+* [Logical Architecture](Futures-Logical-Architecture)
