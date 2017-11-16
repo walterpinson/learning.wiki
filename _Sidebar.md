@@ -1,6 +1,6 @@
 # Summary
 
-* [Introduction](Home.md)
+* [Introduction](/)
 
 ## Current State Analysis
 
