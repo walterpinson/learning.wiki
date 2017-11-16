@@ -12,5 +12,5 @@
 
 * [Overview](Futures-Overview)
 * [Naming Conventions](Futures-Naming-Conventions)
-* [Architecture & Design Philosophy](Futures-Architecture-And-Design-Philosophy)
+* [Architecture & Design Philosophy](Futures-Design-Philosophy)
 * [Logical Architecture](Futures-Logical-Architecture)

@@ -1,4 +1,4 @@
-# Architecture & Design Philosophy
+# Design Philosophy
 
 ## Overview
 
