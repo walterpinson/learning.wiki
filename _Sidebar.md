@@ -4,7 +4,7 @@
 
 ## Current State Analysis
 
-* [Overview](current-state-analysis/overview)
+* [Overview](/PeopleFluent/lms-docs/wiki/current-state-analysis/overview)
 * [Platforms & Languages](current-state-analysis/platforms-and-languages.md)
 * [Distinct Applications List](current-state-analysis/distinct-applications-list.md)
 
