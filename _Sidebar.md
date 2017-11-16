@@ -1,6 +1,6 @@
 # Summary
 
-* [Introduction](/)
+* [Introduction](/PeopleFluent/lms-docs/wiki)
 
 ## Current State Analysis
 
