@@ -12,9 +12,9 @@ Please use the following pattern for writing user stories in Rally or any other 
 *This section is required.  There must be, at minimum, one acceptance criteria and it must adhere to the following format.*
 
 #### AC1
-* **GIVEN**** [ some context ],
-* **WHEN**** [ some action is carried out ]
-* **THEN**** [ a particular set of observable consequences should obtain ]
+* **Given** [ some context ],
+* **When** [ some action is carried out ]
+* **Then** [ a particular set of observable consequences should obtain ]
 
 #### AC2
 * **Given** [ some context ],
