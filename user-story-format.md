@@ -1,12 +1,12 @@
 # Proper User Story Format
 Please use the following pattern for writing user stories in Rally or any other tool.
 
-## User Story
+## User Story: *Provide brief descriptive text**
 *The user story definition is required and it must adhere to the following format.*
 
->* As a [ **PERSONA** ], 
->* I would like to [ **FEATURE** ] 
->* so that [ **BUSINESS REQUIREMENT** ].
+* As a [ **PERSONA** ], 
+* I would like to [ **FEATURE** ] 
+* so that [ **BUSINESS VALUE** ].
 
 ### Acceptance Criteria
 *This section is required.  There must be, at minimum, one acceptance criteria and it must adhere to the following format.*

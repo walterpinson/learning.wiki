@@ -20,9 +20,9 @@ It is important that all personas be identified in order that requirements gaps 
 
 Ultimately, user stories will be written in the following format
 
-> * As a [ **PERSONA** ], 
+* As a [ **PERSONA** ], 
 * I would like to [ **FEATURE** ] 
-*  so that [ **BUSINESS VALUE** ].
+* so that [ **BUSINESS VALUE** ].
 
 The following are the result of a persona brainstorm.  They may yet make the cut
 
@@ -35,19 +35,22 @@ The following are the result of a persona brainstorm.  They may yet make the cut
 * System
 
 ## User Stories
-### Story 1
+### User Story: *Some feature description*
 #### Story
 As a [ **persona** ], I would like to [ **feature** ] so that  [ **business value** ].
 
 #### Acceptance Criteria
-##### Acceptance Criteria 1
-> * **Given** [ some context ],
+##### AC1
+* **Given** [ some context ],
 * **When** [ some action is carried out ]
 * **Then** [ a particular set of observable consequences should obtain ]
 
-##### Acceptance Criteria 2
+##### AC2
+* **Given** [ some context ],
+* **When** [ some action is carried out ]
+* **Then** [ a particular set of observable consequences should obtain ]
 
 #### Design Guidance
 [ If there is any design guidance, it goes here. ]
 
-### User Story 2
+### User Story: *Some other feature description**
