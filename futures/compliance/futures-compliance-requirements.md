@@ -37,9 +37,30 @@ The output from the requirements brainstorm sessions and follow-up is captured h
 This section reflects the requirements of various end users as it relates to their specific personas.
 
 #### Persona: Employee
+| ID | Requirement
+| :--- | :---
+| | Employees want to be notified prior to certification expiration.
+| | Employees want to be able to specify the number of days notice they are given prior to certificate expiration.
+
 #### Persona: Supervisor
+| ID | Requirement
+| :--- | :---
+| |
+
 #### Persona: Trainer
+| ID | Requirement
+| :--- | :---
+| | 
+
+#### Persona: Training Director
+| ID | Requirement
+| :--- | :---
+| | 
+
 #### Persona: External User (Student)
+| ID | Requirement
+| :--- | :---
+| | 
 
 ### System Requirements
 This section reflects the technical requirements of software and operations engineers, security managers, as well as environment-related technical constraints.
