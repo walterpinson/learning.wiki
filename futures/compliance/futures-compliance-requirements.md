@@ -28,6 +28,23 @@ The following are the result of a persona brainstorm.  They may yet make the cut
 * Roles
 * System
 
+## Requirements List
+The output from the requirements brainstorm sessions and follow-up is captured here.  It is expected that these requirements will be rough  and that they will undergo continuous refactoring until they are ready to be made into proper user stories.
+
+### User Requirements
+This section reflects the requirements of various end users as it relates to their specific personas.
+
+#### Persona: Employee
+#### Persona: Supervisor
+#### Persona: Trainer
+#### Persona: External User (Student)
+
+### System Requirements
+This section reflects the technical requirements of software and operations engineers, security managers, as well as environment-related technical constraints.
+
+### Peoplefluent Requirements
+This section reflects the requirements of the business.  These requirements will touch on things like new feature time to market, profit margins, the ability to sell the product in a bundle or stand-alone, etc.
+
 ## User Stories
 ### User Story: *Some feature description*
 #### Story
@@ -49,4 +66,3 @@ The following are the result of a persona brainstorm.  They may yet make the cut
 #### Design Guidance
 [ If there is any design guidance, it goes here. ]
 
-### User Story: *Some other feature description**
