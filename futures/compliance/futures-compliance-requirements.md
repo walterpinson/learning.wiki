@@ -1,6 +1,8 @@
 # Requirements: Compliance Management
 ## Overview
-It's important to know what it is that customers want so that we can know what it is that we must build.
+It's important to know what it is that customers want so that we can know what it is that we must build.  In this particular case, we want to understand the Compliance Management Subsystem requirements.  This was formerly referred to as skills processing.
+
+Compliance Management, in the context of LMS, is concerned with requiring certain competencies and certifications of various employees, granting employees those competencies and certifications when they are earned, decertify employees when certain competencies and certifications expire, but also give the employees enough advance notice that they can take the necessary action so that their competencies and certifications can be renewed prior to expiration.  Of course there are other features but they each extend from this core set.
 
 ## Personas
 The Compliance Management System is different things to different personas.  Each persona will have its own set of requirements.  There will likely be some overlap as certain requirements will apply for multiple personas.
