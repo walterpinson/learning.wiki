@@ -1,7 +1,7 @@
 # Proper User Story Format
-Please use the following pattern for writing user stories in Rally or any other tool.
+Please use the following pattern for writing user stories in Rally or any other tool.  Given the distributed nature of the team, it is very important that ideas and concepts are properly communicated.  This effort will contribute to increased velocity as inefficiencies are wasted effort are minimized.
 
-## User Story: *Provide brief descriptive text**
+## User Story: *Provide brief descriptive text*
 *The user story definition is required and it must adhere to the following format.*
 
 * As a [ **PERSONA** ], 

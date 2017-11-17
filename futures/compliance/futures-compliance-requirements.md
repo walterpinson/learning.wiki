@@ -18,12 +18,6 @@ It is important that all personas be identified in order that requirements gaps 
 | Course Content Creator | Person responsible for add course content to the LMS | 
 | External User | User who takes courses but is not an employee | 
 
-Ultimately, user stories will be written in the following format
-
-* As a [ **PERSONA** ], 
-* I would like to [ **FEATURE** ] 
-* so that [ **BUSINESS VALUE** ].
-
 The following are the result of a persona brainstorm.  They may yet make the cut
 
 * Employees
@@ -37,7 +31,9 @@ The following are the result of a persona brainstorm.  They may yet make the cut
 ## User Stories
 ### User Story: *Some feature description*
 #### Story
-As a [ **persona** ], I would like to [ **feature** ] so that  [ **business value** ].
+* As a [ **PERSONA** ], 
+* I would like to [ **FEATURE** ] 
+* so that [ **BUSINESS VALUE** ].
 
 #### Acceptance Criteria
 ##### AC1
