@@ -1,6 +1,7 @@
-# Summary
+# Overview
 
 * [Introduction](/PeopleFluent/lms-docs/wiki)
+* [User Story Format](user-story-format)
 
 ## Current State Analysis
 
