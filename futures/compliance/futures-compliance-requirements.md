@@ -39,8 +39,8 @@ This section reflects the requirements of various end users as it relates to the
 #### Persona: Employee
 | ID | Requirement
 | :--- | :---
-| | Employees want to be notified prior to certification expiration.
-| | Employees want to be able to specify the number of days notice they are given prior to certificate expiration.
+| COM001 | Employees want to be notified prior to certification expiration.
+| COM002 | Employees want to be able to specify the number of days notice they are given prior to certificate expiration.
 
 #### Persona: Supervisor
 | ID | Requirement
