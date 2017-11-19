@@ -1,6 +1,8 @@
 # Fact Sheet: Compliance Management
 
-The point of this document is to compile a list of known *facts* about the LMS Compliance Management susbsystem (typically referred to as Skills Management).  Each of these *facts* can and should be challenged.
+The point of this document is to compile a list of known, **confirmed facts** about the LMS Compliance Management subsystem (formerly referred to as skills management).  Initially, all unconfirmed *facts* should be included in the Perceived Facts section.  Each perceived fact should be challenged.  Based on the outcome of the challenge, the perceived *facts* will be promoted into the Confirmed Facts list or demoted into the Rejected Facts list.
+
+NOTE:  These facts will help inform and validate the requirements and user stories.
 
 ## Confirmed Facts
 
