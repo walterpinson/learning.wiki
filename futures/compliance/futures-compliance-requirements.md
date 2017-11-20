@@ -43,11 +43,12 @@ This section reflects the requirements of various end users as it relates to the
 | COM002 | Employees are able to specify the number of days notice they are given prior to certificate expiration.
 | COM000 | Employees are unburdened from the required skills of an organization group when the Employees are moved out of that organization group.
 | COM000 | Employees are required to acquire the skills of an organization group when the Employee is moved into that organization group.
+| COM000 | Employees are certified or granted a competency as soon as they complete all of the necessary courses required for the certification or competency.
 
 #### Persona: Supervisor
 | ID | Requirement
 | :--- | :---
-| |
+| COM000 | Managers can see the real-time certification and competency statuses of their direct reports.
 
 #### Persona: Trainer
 | ID | Requirement
@@ -58,6 +59,8 @@ This section reflects the requirements of various end users as it relates to the
 | ID | Requirement
 | :--- | :---
 | COM000 | Training Director can cause a skill to be required of an organization or group.
+| COM000 | Training Director can configure the lead-time for each certification expiration notification.
+| COM000 | Training Director can configure the default lead-time for all certification expiration notifications.
 
 #### Persona: External User (Student)
 | ID | Requirement
