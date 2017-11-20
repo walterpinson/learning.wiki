@@ -39,8 +39,10 @@ This section reflects the requirements of various end users as it relates to the
 #### Persona: Employee
 | ID | Requirement
 | :--- | :---
-| COM001 | Employees want to be notified prior to certification expiration.
-| COM002 | Employees want to be able to specify the number of days notice they are given prior to certificate expiration.
+| COM001 | Employees are notified prior to certification expiration.
+| COM002 | Employees are able to specify the number of days notice they are given prior to certificate expiration.
+| COM000 | Employees are unburdened from the required skills of an organization group when the Employees are moved out of that organization group.
+| COM000 | Employees are required to acquire the skills of an organization group when the Employee is moved into that organization group.
 
 #### Persona: Supervisor
 | ID | Requirement
@@ -55,7 +57,7 @@ This section reflects the requirements of various end users as it relates to the
 #### Persona: Training Director
 | ID | Requirement
 | :--- | :---
-| | 
+| COM000 | Training Director can cause a skill to be required of an organization or group.
 
 #### Persona: External User (Student)
 | ID | Requirement
