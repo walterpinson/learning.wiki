@@ -6,8 +6,6 @@ This wiki is the authoritative developer documentation for the Learning Manageme
 ## History
 LMS was originally created by Strategia in Montreal, Canada. It has, since, been acquired by Peoplefluent, headquartered in Waltham, MA.
 
-## Some Random Change
-
 ## Related Repositories
 
 | Repository Name | Description
