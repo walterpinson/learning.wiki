@@ -17,3 +17,6 @@ NOTE:  These facts will help inform and validate the requirements and user stori
 1. The formula for determining whether or not Employee is certified in a particular skill is know at Certification creation time.
 
 ## Rejected Facts
+
+
+## Make a Change
