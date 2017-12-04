@@ -2,7 +2,7 @@
 # LMS Onion Architecture Layers and Responsibilities
 
 
-![LMS Onion Architecture](../images/lms.onion.layers.001.png)
+![LMS Onion Architecture](images/lms.onion.layers.001.png)
 
 ## Overivew
 ## API
