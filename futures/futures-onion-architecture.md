@@ -5,7 +5,7 @@
 
 ![LMS Onion Architecture](images/lms.onion.layers.001.png)
 
-## Overivew
+## Overview
 ## API
 The API is contained in the infrastructure layer of the logical onion architecture. The API is contained in the physical Infrastructure.Api project in the Visual Studio solution. Infrastructure.API is technology-specific and implements ASP.NET WebAPI REST interfaces. Infrastructure.API is a client application that consumes the Infrastructure.Server DLL.
 
