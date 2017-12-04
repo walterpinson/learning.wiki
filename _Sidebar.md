@@ -15,7 +15,7 @@
 * [Naming Conventions](Futures-Naming-Conventions)
 * [Design Philosophy](Futures-Design-Philosophy)
 * [Logical Architecture](Futures-Logical-Architecture)
-* [LMS Onion Architecture](futures-onion-architecture)
+* [Onion Cheat Sheet](futures-onion-architecture)
 
 
 ### Compliance Management
