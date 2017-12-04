@@ -7,7 +7,7 @@
 
 ## Overivew
 ## API
-The API is contained in the infrastructure layer of the logical onion architecture. The API is contained in the physical Infrastructure.Api project in the VS.NET solution. Infrastructure.API is technology-specific and implements ASP.NET WebAPI REST interfaces. Infrastructure.API is a client application that consumes the Infrastructure.Server DLL.
+The API is contained in the infrastructure layer of the logical onion architecture. The API is contained in the physical Infrastructure.Api project in the Visual Studio solution. Infrastructure.API is technology-specific and implements ASP.NET WebAPI REST interfaces. Infrastructure.API is a client application that consumes the Infrastructure.Server DLL.
 
 The API has the following responsibilities:
 
@@ -33,7 +33,7 @@ The Application Server has the following responsibilities:
 The Application Server will NOT perform any direct data access.
 
 ## Data Services
-Data Services is contained in the infrastructure layer of the logical onion architecture. Data Services is contained in the physical Infrastructure.Data.* project in the VS.NET solution. Infrastructure.Data.* is technology-specific according to the underlying database. Infrastructure.Server is a consumer/client of Core.dll. 
+Data Services is contained in the infrastructure layer of the logical onion architecture. Data Services is contained in the physical Infrastructure.Data.* project in the Visual Studio solution. Infrastructure.Data.* is technology-specific according to the underlying database. Infrastructure.Server is a consumer/client of Core.dll. 
 
 The Data Services has the following responsibilities:
 
@@ -47,7 +47,7 @@ Architecturally speaking, there will be other services defined in Core.Domain.Se
 
 
 ## Application Services
-Application Services is contained in the Application layer of the logical onion architecture. Application Services is contained in the physical Core project in the VS.NET solution. Core is free of any infrastructure technology-specific dependencies.(POCO)
+Application Services is contained in the Application layer of the logical onion architecture. Application Services is contained in the physical Core project in the Visual Studio solution. Core is free of any infrastructure technology-specific dependencies.(POCO)
 
 Application Services has the following responsibilities:
 
@@ -56,7 +56,7 @@ Application Services has the following responsibilities:
 Application Services interface definitions will NOT contain any infrastructure technology-specific dependencies.
 
 ## Application Messages
-Application Messages is contained in the Application layer of the logical onion architecture. Application Messages is contained in the physical Core project in the VS.NET solution. Core is free of any infrastructure technology-specific dependencies. (POCO)
+Application Messages is contained in the Application layer of the logical onion architecture. Application Messages is contained in the physical Core project in the Visual Studio solution. Core is free of any infrastructure technology-specific dependencies. (POCO)
 
 Application Messages has the following responsibilities:
 
@@ -67,7 +67,7 @@ Application Services interface definitions will NOT contain any infrastructure t
 
 
 ## Domain Services
-Domain Services is contained in the Domain layer of the logical onion architecture. Domain Services is contained in the physical Core project in the VS.NET solution. Core is free of any infrastructure technology-specific dependencies. (POCO)
+Domain Services is contained in the Domain layer of the logical onion architecture. Domain Services is contained in the physical Core project in the Visual Studio solution. Core is free of any infrastructure technology-specific dependencies. (POCO)
 
 Domain Services has the following responsibilities:
 
@@ -77,7 +77,7 @@ Domain Services has the following responsibilities:
 Domain Services will NOT contain any infrastructure technology-specific dependencies. Domain Services will NOT perform any data access.
 
 ## Domain
-The Domain is contained in the Domain layer of the logical onion architecture. The Domain is contained in the physical Core project in the VS.NET solution. Core is free of any infrastructure technology-specific dependencies. (POCO)
+The Domain is contained in the Domain layer of the logical onion architecture. The Domain is contained in the physical Core project in the Visual Studio solution. Core is free of any infrastructure technology-specific dependencies. (POCO)
 
 The Domain has the following responsibilities:
 
