@@ -1,5 +1,5 @@
 
-# LMS Onion Architecture: Layers and Responsibilities
+# Onion Layers and Responsibilities
 
 
 ![LMS Onion Architecture](images/lms.onion.layers.001.png)
