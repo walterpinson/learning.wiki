@@ -34,7 +34,7 @@ Data Services is contained in the infrastructure layer of the logical onion arch
 
 The Data Services has the following responsibilities:
 
-1. Implement the IRepository interfaces, defined in Core.Domain.Interfaces.
+1. Implement the IRepository interfaces, defined in Core.Domain.Services.
 1. Perform any technology-specific data transformations that may be necessary.
 
 There will be one Infrastructure.Data.* dll for each underlying database technology. Each DLL is specialized for data access to its underlying technology.
