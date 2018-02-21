@@ -16,6 +16,8 @@ Document-based NoSQL databases are generally suitable for supporting DDD efforts
 [According to AWS][4],  
 > DynamoDB is a fully managed cloud database and supports both **document and key-value store** models.
 
+And this has a direct impact on its suitability as the LMS Portal microservice persistence technology.
+
 ## General Pros and Cons
 
 ### Pros
