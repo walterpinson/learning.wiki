@@ -5,6 +5,14 @@ There is a user story, [S48580][1], in Rally that calls for determining the suit
 
 DDD leverages the repository pattern to introduce its concept of the *Repository*; which is the type of service that it uses to persist *Aggregated Root* types.  An Aggregated Root, according to DDD, is an entity type that contains (and hides) other *Enities*, *Value Types*, and *Services* and is the unit of persistence.
 
+There are three (3) primary types of NoSQL databases.
+1. Key-Value Store
+1. Document-based store
+1. Column-based store
+1. Graph-based store
+
+Document-based NoSQL databases are generally suitable for supporting DDD efforts becuase they enable the direct persistence of in-memory objects without the need to flatten or otherwise deconstruct them.  This has application performance and team velocity implications.  Obviating the need for ORMs reduces both a heavy layer of indirection that produces a performance hit along with an entire series of developer tasks that must be performed in order to map data from its native format to a format imposed by the underlying data store.  The initial develop cost is obvious but the cost is transitive, carrying over to feature changes, maintenance, and new feature development.
+
 ## General Pros and Cons
 
 ### Pros
