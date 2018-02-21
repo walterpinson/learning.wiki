@@ -3,6 +3,8 @@
 ## Overview
 There is a user story, [S48580][1], in Rally that calls for determining the suitability of DynamoDB to support microservices developed under a DDD (Domain Driven Design) philosophy.
 
+DDD leverages the repository pattern to introduce its concept of the *Repository*; which is the type of service that it uses to persist *Aggregated Root* types.  An Aggregated Root, according to DDD, is an entity type that contains (and hides) other *Enities*, *Value Types*, and *Services* and is the unit of persistence.
+
 ## General Pros and Cons
 
 ### Pros
@@ -18,9 +20,17 @@ There is a user story, [S48580][1], in Rally that calls for determining the suit
 ### Approach 2: Automapper Object Mapping
 
 ## Generic (Reusable) Repository
+A generic reusable repository object can be quite useful for a number of reasons
 
+1. It provides a standard and consistent way to perform data access across the product footprint.
+2. It provides a positive impact on team velocity as it greatly reduces the level of effor required to implement data access in services.
+3. For the same reasons, it increases team agility and responsiveness.
+4. ...
+
+Creating such a repository has already been accomplished using MongoDB as the underlying data store, see [MongoRepository][2].
 
 
 
 
 [1]: https://rally1.rallydev.com/#/detail/userstory/196357987340
+[2]: https://github.com/RobThree/MongoRepository
