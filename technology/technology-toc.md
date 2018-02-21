@@ -1,3 +1,3 @@
-# Table of Contents - Technology
+# Technology
 
-* [Introduction](/PeopleFluent/lms-docs/wiki)
+* [DynamoDB Analysis](technology-dynamodb-analysis)
