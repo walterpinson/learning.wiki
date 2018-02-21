@@ -2,6 +2,7 @@
 
 * [Introduction](/PeopleFluent/lms-docs/wiki)
 * [User Story Format](user-story-format)
+* [Environment Conventions](Environment-Conventions)
 
 ## Current State Analysis
 
