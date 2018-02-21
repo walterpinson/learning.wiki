@@ -50,10 +50,10 @@ Creating such a repository has already been accomplished using MongoDB as the un
 #### w/ CloudFormation
 
 ### View Table Contents
-![Manual Table Creation](images/lms.s48580.dynamodb-table-list.png)
+![Manual Table Creation](images/lms.s48580.dynamodb-table-item-list.png)
 
 ### View and Edit Table Item Contents
-![Manual Table Creation](images/lms.s48580.dynamodb-table-edit.png)
+![Manual Table Creation](images/lms.s48580.dynamodb-table-item-edit.png)
 
 
 [1]: https://rally1.rallydev.com/#/detail/userstory/196357987340
