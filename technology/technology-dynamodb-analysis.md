@@ -42,7 +42,18 @@ A generic reusable repository object can be quite useful for a number of reasons
 
 Creating such a repository has already been accomplished using MongoDB as the underlying data store, see [MongoRepository][2].
 
+## Appendix 1: DynamoDB Administration
+### Create A Table
+#### Manually
+![Manual Table Creation](images/lms.s48580.dynamodb-table-list.png)
 
+#### w/ CloudFormation
+
+### View Table Contents
+![Manual Table Creation](images/lms.s48580.dynamodb-table-list.png)
+
+### View and Edit Table Item Contents
+![Manual Table Creation](images/lms.s48580.dynamodb-table-edit.png)
 
 
 [1]: https://rally1.rallydev.com/#/detail/userstory/196357987340
