@@ -5,7 +5,7 @@ There is a user story, [S48580][1], in Rally that calls for determining the suit
 
 DDD leverages the repository pattern to introduce its concept of the *Repository*; which is the type of service that it uses to persist *Aggregated Root* types.  An Aggregated Root, according to DDD, is an entity type that contains (and hides) other *Enities*, *Value Types*, and *Services* and is the unit of persistence.
 
-There are three (3) primary types of NoSQL databases.
+There are [four (4) primary types of NoSQL databases][3].
 1. Key-Value Store
 1. Document-based store
 1. Column-based store
@@ -42,3 +42,4 @@ Creating such a repository has already been accomplished using MongoDB as the un
 
 [1]: https://rally1.rallydev.com/#/detail/userstory/196357987340
 [2]: https://github.com/RobThree/MongoRepository
+[3]: https://www.3pillarglobal.com/insights/exploring-the-different-types-of-nosql-databases
