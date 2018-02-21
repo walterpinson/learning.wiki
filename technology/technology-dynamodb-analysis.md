@@ -13,6 +13,9 @@ There are [four (4) primary types of NoSQL databases][3].
 
 Document-based NoSQL databases are generally suitable for supporting DDD efforts becuase they enable the direct persistence of in-memory objects without the need to flatten or otherwise deconstruct them.  This has application performance and team velocity implications.  Obviating the need for ORMs reduces both a heavy layer of indirection that produces a performance hit along with an entire series of developer tasks that must be performed in order to map data from its native format to a format imposed by the underlying data store.  The initial develop cost is obvious but the cost is transitive, carrying over to feature changes, maintenance, and new feature development.
 
+[According to AWS][4],  
+> DynamoDB is a fully managed cloud database and supports both **document and key-value store** models.
+
 ## General Pros and Cons
 
 ### Pros
@@ -43,3 +46,4 @@ Creating such a repository has already been accomplished using MongoDB as the un
 [1]: https://rally1.rallydev.com/#/detail/userstory/196357987340
 [2]: https://github.com/RobThree/MongoRepository
 [3]: https://www.3pillarglobal.com/insights/exploring-the-different-types-of-nosql-databases
+[4]: https://aws.amazon.com/dynamodb/
