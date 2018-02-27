@@ -66,8 +66,6 @@ The Onion Architecture calls from anti-corruption layers and the PoC uses Automa
 
 The DynamoDB SDK's Object Persistence Interface requries that our object model be decorated with attributes that help it determine how to map the properties.  Not all properties must be decorated, however, because the OPI knows how to map certain properties and types based on convention, alone.  Partition key, sort key, and index properties must all be decorated, however.  The OPI can only map scalar types.  So mapping more sophisticated types requires a little extra effort.
 
-That two (2) approaches to object mapping are detailed below may be misleading.  In either case, mapping occurs at both the SDK and Onion anti-corruption layers.  The difference is in which layer handles the most complexity.
-
 ### Approach 1: SDK Manual Object Mapping
 This approach involves implementing DynamoDB SDK Property Converters to map properties from complex .NET objects to scalar DynamoDB types.  The property converters must implement the `IPropertyConverter` interface.
 
