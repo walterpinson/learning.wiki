@@ -80,7 +80,7 @@ Result
 To help writing e2e tests there are few options to help discover elements with automation id and generate e2e code snippets.  
 These options are activated by adding **#showatids** hash to url. After page is reloaded badges will be displayed before tagged elements and if the element title is not bounded with angular then hovering over it will show automation id for it.  
 
-![alt](../images/lms.technology.automation.atiddirective.badge.png)   
+![alt](images/lms.technology.automation.atiddirective.badge.png)   
 
 There are three actions that can be executed by clicking on badge (or element) deppending on keybord combination.
 |Keybord key(s) + click|Result|
