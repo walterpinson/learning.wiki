@@ -83,6 +83,7 @@ These options are activated by adding **#showatids** hash to url. After page is 
 ![alt](images/lms.technology.automation.atiddirective.badge.png)   
 
 There are three actions that can be executed by clicking on badge (or element) deppending on keybord combination.
+
 |Keybord key(s) + click|Result|
 |---|---|
 `ctrl`|Prints snippet for that element in console like:<br> `return element(by.css('[pf-atid="courseCatalogTable/row-0/nameCell"]');`|
