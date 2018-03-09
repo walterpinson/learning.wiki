@@ -2,13 +2,13 @@
 
 ## Overview
 Automated tests are done by [Protractor](https://www.protractortest.org) and [Appium](http://appium.io/) frameworks  
-For easier dom querying most of the html elements on page are tagged with `pf-atid` attribute with help of [pf-atid](#pfatid) angular directive.
+For easier dom querying most of the html elements on page are tagged with `pfAtId` attribute with help of [pfAtId](#pfatid) angular directive.
 
 ## <a name="pfatid"></a>Automation Id Directive
 
-This directive is used to define the automation id which is then set as an attribute on tagged html element. Directive selector is `[pf-atid]`. Because its code is executed every time that angular redraws the page it is written so it will only process tagged elements when `sessionStorage` has `automation` item.  This item will be set when url has hash automation in it e.g. http://lmswww/catalog#automation.  
+This directive is used to define the automation id which is then set as an attribute on tagged html element. Directive selector is `[pfAtId]`. Because its code is executed every time that angular redraws the page it is written so it will only process tagged elements when `sessionStorage` has `automation` item.  This item will be set when url has hash automation in it e.g. http://lmswww/catalog#automation.  
 
-Simplest way to use this directive is to pass a string as automation id which will be set as `pf-atid` attribute.
+Simplest way to use this directive is to pass a string as automation id which will be set as `pfAtId` attribute.
 <table>
 <thead>
 <tbody>
@@ -16,7 +16,7 @@ Simplest way to use this directive is to pass a string as automation id which wi
 
 ```html
 Source
-<span [pf-atid]="'span1'">
+<span [pfAtId]="'span1'">
 </span>
 ```
 </td><td>
@@ -24,7 +24,7 @@ Source
 
 ```html
 Result
-<span pf-atid="span1">
+<span pfatid="span1">
 </span>
 ```
 </td></tr>
@@ -49,10 +49,10 @@ Beside string this directive also accepts configuration object to specify that a
 
 ```html
 Source
-<span [pf-atid]="'span1'">
+<span [pfAtId]="'span1'">
     <span id="span2">
-        <span [pf-atid]="{id:'span3',trackToParent:true}">
-            <span [pf-atid]="{id:'span4',trackToParent:'span2'}">
+        <span [pfAtId]="{id:'span3',trackToParent:true}">
+            <span [pfAtId]="{id:'span4',trackToParent:'span2'}">
             </span>
         </span>
     </span>
@@ -63,10 +63,10 @@ Source
 
 ```html
 Result
-<span pf-atid="span1">
+<span pfatid="span1">
     <span id="span2">
-        <span pf-atid="span1/span2/span3">
-            <span pf-atid="span2/span3/span4">
+        <span pfatid="span1/span2/span3">
+            <span pfatid="span2/span3/span4">
             </span>
         </span>
     </span>
@@ -86,6 +86,6 @@ There are three actions that can be executed by clicking on badge (or element) d
 
 |Keybord key(s) + click|Result|
 |---|---|
-`ctrl`|Prints snippet for that element in console like:<br> `return element(by.css('[pf-atid="courseCatalogTable/row-0/nameCell"]');`|
-`ctrl + shift` |After every click snippet is added to list and list is printed in console like: <br>`Collected snippets`<br>`return element(by.css('[pf-atid="nameHeaderTitle"]');`<br>`return element(by.css('[pf-atid="codeHeaderTitle"]');`|
+`ctrl`|Prints snippet for that element in console like:<br> `return element(by.css('[pfAtId="courseCatalogTable/row-0/nameCell"]');`|
+`ctrl + shift` |After every click snippet is added to list and list is printed in console like: <br>`Collected snippets`<br>`return element(by.css('[pfAtId="nameHeaderTitle"]');`<br>`return element(by.css('[pfAtId="codeHeaderTitle"]');`|
 |`ctrl + alt`|Shows confirmation dialog to delete collected snippets.<br>Collected snippets are cleared and new collection can be started.|
