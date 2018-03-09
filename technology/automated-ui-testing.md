@@ -51,8 +51,8 @@ Beside string this directive also accepts configuration object to specify that a
 Source
 <span [pfAtId]="'span1'">
     <span id="span2">
-        <span [pfAtId]="{id:'span3',trackToParent:true}">
-            <span [pfAtId]="{id:'span4',trackToParent:'span2'}">
+        <span [pfAtId]="{atId:'span3',trackToParent:true}">
+            <span [pfAtId]="{atId:'span4',trackToParent:'span2'}">
             </span>
         </span>
     </span>
