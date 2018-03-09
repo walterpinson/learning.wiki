@@ -35,7 +35,7 @@ Note that inside double quotes we are dealing with angular context so here we mu
 Beside string this directive also accepts configuration object to specify that automation id should be prepended with ids/automation ids of its parents.
 ```json
 {
-    "id": "{string}", 
+    "atId": "{string}", 
     "trackToParent": "{string | boolean}"
 }
 ```
