@@ -39,7 +39,7 @@ Beside string this directive also accepts configuration object to specify that a
     "trackToParent": "{string | boolean}"
 }
 ```
-`id` - automation id we want for this element.  
+`atId` - automation id we want for this element.  
 `trackToParent` - when set, directive will prepend combined ids/automation ids from parent elements. Number of parents included in this prepended string is based on value provided for this property. When `trackToParent` is valid id then directive will collect ids up to its value. If provided value is not found or its value is `true` then directive will collect ids up to the html document root.  
 
 <table>
