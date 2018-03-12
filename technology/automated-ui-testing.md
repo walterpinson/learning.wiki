@@ -6,7 +6,7 @@ For easier DOM querying most of the HTML elements on page are tagged with `pfAtI
 
 ## <a name="pfatid"></a>Automation Id Directive
 
-This directive is used to define the automation id which is then set as an attribute on tagged html element. Directive selector is `[pfAtId]`. Because its code is executed every time that angular redraws the page it is written so it will only process tagged elements when `sessionStorage` has `automation` item.  This item will be set when url has hash automation in it e.g. http://lmswww/catalog#automation.  
+This directive is used to define the automation id which is then set as an attribute on tagged HTML element. Directive selector is `[pfAtId]`. Because its code is executed every time that angular redraws the page it is written so it will only process tagged elements when `sessionStorage` has `automation` item.  This item will be set when url has hash automation in it e.g. http://lmswww/catalog#automation.  
 
 Simplest way to use this directive is to pass a string as automation id which will be set as `pfAtId` attribute.
 <table>
@@ -40,7 +40,7 @@ Beside string this directive also accepts configuration object to specify that a
 }
 ```
 `atId` - automation id we want for this element.  
-`trackToParent` - when set, directive will prepend combined ids/automation ids from parent elements. Number of parents included in this prepended string is based on value provided for this property. When `trackToParent` is valid id then directive will collect ids up to its value. If provided value is not found or its value is `true` then directive will collect ids up to the html document root.  
+`trackToParent` - when set, directive will prepend combined ids/automation ids from parent elements. Number of parents included in this prepended string is based on value provided for this property. When `trackToParent` is valid id then directive will collect ids up to its value. If provided value is not found or its value is `true` then directive will collect ids up to the HTML document root.  
 
 <table>
 <thead>
