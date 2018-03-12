@@ -2,7 +2,7 @@
 
 ## Overview
 Automated tests are done by [Protractor](https://www.protractortest.org) and [Appium](http://appium.io/) frameworks  
-For easier dom querying most of the html elements on page are tagged with `pfAtId` attribute with help of [pfAtId](#pfatid) angular directive.
+For easier DOM querying most of the HTML elements on page are tagged with `pfAtId` attribute with help of [pfAtId](#pfatid) angular directive.
 
 ## <a name="pfatid"></a>Automation Id Directive
 
