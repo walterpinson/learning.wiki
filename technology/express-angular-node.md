@@ -53,6 +53,39 @@ Use the [**express-request-language**][2] middleware to obtain the user's locale
 
 The application currently supports American english, Spain spanish, and Canadian french.
 
+### 2. Wire Up Localized Static Resources
+Configured middleware such that the server serves static resources from a particular base folder, given that the resource path begins with a particular locale.
+
+```javascript
+      app.use(enUs, isAuthenticated, express.static(path.join(__dirname, distro, enUs)));
+      app.use(esEs, isAuthenticated, express.static(path.join(__dirname, distro, esEs)));
+      app.use(frCa, isAuthenticated, express.static(path.join(__dirname, distro, frCa)));
+```
+
+If the base folder for our distributions is `/root/dist`, then requesting the following resource
+
+```curl
+GET http://localhost/es-ES/bootstrap.js
+```
+
+would result in the following file being served
+
+```javascript
+/root/dist/es-ES/bootstrap.js
+```
+
+### 3. Server Localized Client
+
+```javascript
+  function getClientCtrl(req, res, next) {
+    let localizedUri = path.join(__dirname, `dist/${req.language}/index.html`);
+    let data = { customerId: customerId };
+    res.render(localizedUri, data);
+  }
+```
+
+
+
 ## Multitenant Support
 ## Authentication (SSO)
 ### Session Management
