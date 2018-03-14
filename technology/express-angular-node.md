@@ -1,4 +1,4 @@
-# (M)EAN Stack (the M is silent)
+# Serving Portal Client with (M)EAN Stack
 
 ## Introduction
 ### A Tale of Two Technology Stacks
