@@ -74,6 +74,23 @@ would result in the following file being served
 /root/dist/es-ES/bootstrap.js
 ```
 
+The only problem is that the request for static resources don't include the locale in the URL.  They look like this.
+
+```curl
+GET http://localhost/bootstrap.js
+```
+
+So we need middleware to localize the request.
+
+```javascript
+function localizeRequest(req, res, next) {
+  req.url = path.join(req.language, req.path);
+  next();
+}
+```
+
+The `localizeRequest()` method prepends the path portion of the request with the standardized locale string based on the user's disired language as determined by the `express-request-language` middleware.
+
 ### 3. Serve Localized Client
 
 ```javascript
