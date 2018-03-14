@@ -28,7 +28,7 @@ Each technology stack approaches these problems in a slightly different manner.
 At build time, multiple versions of the static SPA distribution assets are created; one for each language/locale.  This `
 
 ```console
-tchalla@wakanda:~/dev/lms-www-portal/dist$ ls -ld
+&#955;:~/dev/lms-www-portal/dist$ ls -ld
 total 0
 drwxr-xr-x   5 hugo  staff  160 Mar  2 18:00 .
 drwxr-xr-x  25 hugo  staff  800 Mar 13 20:39 ..
