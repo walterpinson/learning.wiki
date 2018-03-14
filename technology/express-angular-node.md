@@ -130,6 +130,21 @@ http://<baseUrl>/<customerId>/<resource>
 The current implementation hard codes the `customerId`.  Future implementations will parse the customerId from the URL.
 
 #### 2. Serve Customer-Agnostic Resources
+Though the user must place the customer identifier in the URL when requesting resources, the resources themselves are customer agnostic.  Therefore the customer identifier must be stripped from the resource URI prior to routing.
+
+```javascript
+app.use(stripCustomerTag);
+
+function stripCustomerTag(req, res, next) {
+  var sentinel = `/${customerId}`;
+  var path = req.path.toString();
+  if (path.includes(sentinel)) {
+    req.url = path.replace(sentinel, '');
+  };
+  next();
+}
+```
+
 #### 3. Add Customer Identifier to Client Rendering
 
 ## Authentication (SSO)
