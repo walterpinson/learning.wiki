@@ -46,9 +46,9 @@ A series of custom middleware functions are weaved together in a manner that res
 Use the [**express-request-language**][2] middleware to obtain the user's locale.  This middleware allows the set of all supported languages to be configured. It then chooses the most appropriate language based on what the user prefers and what the application supports. It figures out which language the user prefers by parsing the Accept-Language header or the value of a language cookie.
 
 ```javascript
-      app.use(requestLanguage({
-        languages: ['en-US', 'es-ES', 'fr-CA']
-      }));
+app.use(requestLanguage({
+  languages: ['en-US', 'es-ES', 'fr-CA']
+}));
 ```
 
 The application currently supports American english, Spain spanish, and Canadian french.
@@ -57,9 +57,9 @@ The application currently supports American english, Spain spanish, and Canadian
 Configured middleware such that the server serves static resources from a particular base folder, given that the resource path begins with a particular locale.
 
 ```javascript
-      app.use(enUs, isAuthenticated, express.static(path.join(__dirname, distro, enUs)));
-      app.use(esEs, isAuthenticated, express.static(path.join(__dirname, distro, esEs)));
-      app.use(frCa, isAuthenticated, express.static(path.join(__dirname, distro, frCa)));
+app.use(enUs, isAuthenticated, express.static(path.join(__dirname, distro, enUs)));
+app.use(esEs, isAuthenticated, express.static(path.join(__dirname, distro, esEs)));
+app.use(frCa, isAuthenticated, express.static(path.join(__dirname, distro, frCa)));
 ```
 
 If the base folder for our distributions is `/root/dist`, then requesting the following resource
@@ -74,14 +74,14 @@ would result in the following file being served
 /root/dist/es-ES/bootstrap.js
 ```
 
-### 3. Server Localized Client
+### 3. Serve Localized Client
 
 ```javascript
-  function getClientCtrl(req, res, next) {
-    let localizedUri = path.join(__dirname, `dist/${req.language}/index.html`);
-    let data = { customerId: customerId };
-    res.render(localizedUri, data);
-  }
+function getClientCtrl(req, res, next) {
+  let localizedUri = path.join(__dirname, `dist/${req.language}/index.html`);
+  let data = { customerId: customerId };
+  res.render(localizedUri, data);
+}
 ```
 
 
