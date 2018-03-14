@@ -25,6 +25,7 @@ User story [S48696][1] seeks to demonstrate the use of back-end web server techn
 Each technology stack approaches these problems in a slightly different manner.
 
 ## Localization (l10n) Support
+### Problem
 At build time, multiple versions of the static SPA distribution assets are created; one for each language/locale.  This repository `/dist` folder looks as follows.
 
 ```console
@@ -36,8 +37,21 @@ drwxr-xr-x  18 hugo  staff  576 Mar  2 17:58 en-US
 drwxr-xr-x  18 hugo  staff  576 Mar  2 18:00 es-ES
 drwxr-xr-x  18 hugo  staff  576 Mar  2 17:59 fr-CA
 ```
+Only one of these can be distributions can be sent to the client at one time.  And it is up to the web server to determine which distribution to serve.
 
+### Solution
+A series of custom middleware functions are weaved together in a manner that resolves this problem.
 
+#### 1. Obtain User's Locale
+Use the [**express-request-language**][2] middleware to obtain the user's locale.  This middleware allows the set of all supported languages to be configured. It then chooses the most appropriate language based on what the user prefers and what the application supports. It figures out which language the user prefers by parsing the Accept-Language header or the value of a language cookie.
+
+```javascript
+      app.use(requestLanguage({
+        languages: ['en-US', 'es-ES', 'fr-CA']
+      }));
+```
+
+The application currently supports American english, Spain spanish, and Canadian french.
 
 ## Multitenant Support
 ## Authentication (SSO)
@@ -65,3 +79,4 @@ drwxr-xr-x  18 hugo  staff  576 Mar  2 17:59 fr-CA
 
 
 [1]: https://rally1.rallydev.com/#/196260866788/detail/userstory/197880349980?fdp=true
+[2]: https://github.com/tinganho/express-request-language
