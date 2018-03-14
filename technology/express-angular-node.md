@@ -7,17 +7,17 @@
 ### Multitenant Support
 ### Authentication (SSO)
 #### Session Management
-![Starting Point](images/lms.48696.node-cookies-start.png)
+![Starting Point](images/lms.s48696.node-cookies-start.png)
 
 ##### Initiating Login
-![Before Logging In](images/lms.48696.node-cookies-pre-login.png)
+![Before Logging In](images/lms.s48696.node-cookies-pre-login.png)
 
 ##### Login Complete
-![After Logging In](images/lms.48696.node-cookies-post-login.png)
+![After Logging In](images/lms.s48696.node-cookies-post-login.png)
 
 ### Logout (SLO)
 #### Session Management
-![After Logging Out](images/lms.48696.node-cookies-logout.png)
+![After Logging Out](images/lms.s48696.node-cookies-logout.png)
 
 ## Solutions
 
