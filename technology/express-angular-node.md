@@ -92,6 +92,13 @@ function localizeRequest(req, res, next) {
 The `localizeRequest()` method prepends the path portion of the request with the standardized locale string based on the user's disired language as determined by the `express-request-language` middleware.
 
 ### 3. Serve Localized Client
+Identify all paths that should result in the client application getting served.
+
+```javascript
+app.get('[/](index(.htm[l]?)?)?([^.]+)?', isAuthenticated, getClientCtrl);
+```
+
+Serve the index.html file from the appropriate, localized distribution.
 
 ```javascript
 function getClientCtrl(req, res, next) {
@@ -99,6 +106,12 @@ function getClientCtrl(req, res, next) {
   let data = { customerId: customerId };
   res.render(localizedUri, data);
 }
+```
+
+If the base folder for our application is `/root/` and the configured locale is `es-ES` then the client application will be served as
+
+```javascript
+/root/dist/es-ES/index.html
 ```
 
 
