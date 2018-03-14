@@ -146,6 +146,37 @@ function stripCustomerTag(req, res, next) {
 ```
 
 #### 3. Add Customer Identifier to Client Rendering
+[EJS][3] is Effective or Embedded JavaScript templating. It can be used an an Express view engine that parses and pre-renders javascript before serving the resource.
+
+```javascript
+app.engine('html', require('ejs').renderFile);
+```
+
+EJS is configured as the view engine for files with a .html extension.
+
+```html
+<title>Learning Portal</title>
+<base href="/<%= customerId %>">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+```
+
+In the HTML snippet, above, the base URL for the SPA will be set to the value of `customerId`.
+
+```javascript
+function getClientCtrl(req, res, next) {
+  let localizedUri = path.join(__dirname, `dist/${req.language}/index.html`);
+  let data = { customerId: customerId };
+  res.render(localizedUri, data);
+}
+```
+
+In the code, above, the `res.render()` function takes two (2) parameters.  The first parameter is the resource URI for the client SPA.  The second parameter is an object containing the customerId.  When `render()` is called, the EJS view engine runs the javascript replaces the tempate code with the value of `customerId`.  If the `data` object, above,  was `{ customerId: 'peoplefluent' }`, then the output would be
+
+```html
+<title>Learning Portal</title>
+<base href="/peoplefluent">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+```
 
 ## Authentication (SSO)
 ### Session Management
@@ -173,3 +204,4 @@ function stripCustomerTag(req, res, next) {
 
 [1]: https://rally1.rallydev.com/#/196260866788/detail/userstory/197880349980?fdp=true
 [2]: https://github.com/tinganho/express-request-language
+[3]: http://ejs.co/
