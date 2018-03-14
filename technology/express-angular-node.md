@@ -25,10 +25,10 @@ User story [S48696][1] seeks to demonstrate the use of back-end web server techn
 Each technology stack approaches these problems in a slightly different manner.
 
 ## Localization (l10n) Support
-At build time, multiple versions of the static SPA distribution assets are created; one for each language/locale.  This `
-
+At build time, multiple versions of the static SPA distribution assets are created; one for each language/locale.  This 
+&#955; 
 ```console
-&#955;:~/dev/lms-www-portal/dist$ ls -ld
+<pre>&#955;</pre> :~/dev/lms-www-portal/dist$ ls -ld
 total 0
 drwxr-xr-x   5 hugo  staff  160 Mar  2 18:00 .
 drwxr-xr-x  25 hugo  staff  800 Mar 13 20:39 ..
