@@ -114,9 +114,24 @@ If the base folder for our application is `/root/` and the configured locale is 
 /root/dist/es-ES/index.html
 ```
 
-
-
 ## Multitenant Support
+### Problem
+The LMS Portal is a multitenant application.  Due to legacy constraints, however, user credentials are only guaranteed to be unique within the scope of a given customer.  Therefore we need to (1) know who the customer is in advance of the user making a resource request and (2) we must propagate the customer context on all downstream requests.
+
+### Solution
+
+In order to gain a priori knowledge of the customer identity, a customer identifier will be placed in the resource URL.
+
+```
+http://<baseUrl>/<customerId>/<resource>
+```
+
+#### 1. Obtain Customer Identifier
+The current implementation hard codes the `customerId`.  Future implementations will parse the customerId from the URL.
+
+#### 2. Serve Customer Agnostic Resources
+#### 3. Add Customer Identifier to Client Rendering
+
 ## Authentication (SSO)
 ### Session Management
 ![Starting Point](images/lms.s48696.node-cookies-start.png)
