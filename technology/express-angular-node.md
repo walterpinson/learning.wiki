@@ -25,10 +25,10 @@ User story [S48696][1] seeks to demonstrate the use of back-end web server techn
 Each technology stack approaches these problems in a slightly different manner.
 
 ## Localization (l10n) Support
-At build time, multiple versions of the static SPA distribution assets are created; one for each language/locale.  This 
-&#955; 
+At build time, multiple versions of the static SPA distribution assets are created; one for each language/locale.  This repository `/dist` folder looks as follows.
+
 ```console
-<pre>&#955;</pre> :~/dev/lms-www-portal/dist$ ls -ld
+hugo@boss:~/dev/lms-www-portal/dist$ ls -ld
 total 0
 drwxr-xr-x   5 hugo  staff  160 Mar  2 18:00 .
 drwxr-xr-x  25 hugo  staff  800 Mar 13 20:39 ..
@@ -36,6 +36,8 @@ drwxr-xr-x  18 hugo  staff  576 Mar  2 17:58 en-US
 drwxr-xr-x  18 hugo  staff  576 Mar  2 18:00 es-ES
 drwxr-xr-x  18 hugo  staff  576 Mar  2 17:59 fr-CA
 ```
+
+
 
 ## Multitenant Support
 ## Authentication (SSO)
