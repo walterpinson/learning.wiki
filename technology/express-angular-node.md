@@ -10,7 +10,7 @@ The realm of technology seems to be divided into multiple parallel universes.  T
 | A | Angular | https://angular.io/
 | N | Node.js | https://nodejs.org/en/
 
-The primary purpsoe of user story [S48696]() is to showcase two (2) different technology stacks to serve up the LMS Portal client application.  It's a bakeoff between the .NET stack and the (M)EAN stack.  Or, more acutely, a bakeoff between ASP.NET Core MVC and Node.js.  [NOTE: as MongoDB is absent from this solution, we drop the M and are left with the EAN stack.]
+The primary purpsoe of user story [S48696](https://rally1.rallydev.com/#/196260866788/detail/userstory/197880349980?fdp=true) is to showcase two (2) different technology stacks to serve up the LMS Portal client application.  It's a bakeoff between the .NET stack and the (M)EAN stack.  Or, more acutely, a bakeoff between ASP.NET Core MVC and Node.js.  [NOTE: as MongoDB is absent from this solution, we drop the M and are left with the EAN stack.]
 
 ## Problems
 
