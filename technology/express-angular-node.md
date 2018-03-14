@@ -129,7 +129,7 @@ http://<baseUrl>/<customerId>/<resource>
 #### 1. Obtain Customer Identifier
 The current implementation hard codes the `customerId`.  Future implementations will parse the customerId from the URL.
 
-#### 2. Serve Customer Agnostic Resources
+#### 2. Serve Customer-Agnostic Resources
 #### 3. Add Customer Identifier to Client Rendering
 
 ## Authentication (SSO)
