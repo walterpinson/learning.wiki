@@ -336,6 +336,55 @@ The SPA home page is currently a login page.  This will be addressed moving forw
 | 5 | idsrv.session | IdentityServer session cookie
 
 #### Logout (SLO)
+A user must be authenticated in order to logout.  The `/logout` route is protected by the `isAuthenticated()` guard middleware.
+
+```javascript
+app.get('/logout', isAuthenticated, getLogoutCtrl);
+```
+
+If the user is authenticated, the `getLogoutCtrl()` controller function is called.  This function auto-discovers the IdP's end-session-endpoint and uses it to initiate SLO (single logout).
+
+```javascript
+function getLogoutCtrl(req, res, next) {
+  let Issuer = require('openid-client').Issuer;
+  Issuer.discover(idpConfiguration.endpoint)
+    .then((lmsIssuer) => {
+      const { URL, URLSearchParams } = require('url');
+      let redirectUrl = new URL(lmsIssuer.end_session_endpoint);
+      let postLogoutRedirectUri = `${serverConfiguration.baseUrl}:${serverConfiguration.port}${idpConfiguration.logoutUriPath}`;
+      redirectUrl.searchParams.append('post_logout_redirect_uri', postLogoutRedirectUri);
+      redirectUrl.searchParams.append('id_token_hint', req.user.idToken);
+      res.redirect(redirectUrl);
+    })
+    .catch((error) => next(error))
+}
+```
+
+After the IdP performs it's session ending duties, it redirects to the `post_logout_redirect_uri`.
+
+```javascript
+app.get('/signout-oidc', getLogoutCallbackCtrl);
+```
+
+Calls to this route execute the `getLogoutCallbackCtrl()` controller function.
+
+```javascript
+  function getLogoutCallbackCtrl(req, res, next) {
+    req.logout();
+    req.session.destroy((error) => {
+      if (error) {
+        console.log(error);
+        next(error);
+      }
+      res.clearCookie('connect.sid', {
+        path: '/',
+        httpOnly: true
+      }).redirect('/loggedOut');
+    });
+  }
+```
+
+This function removes the `req.user` property, destroys the in-memory Express session, and deletes the session cookie.
 
 ![After Logging Out](images/lms.s48696.node-cookies-logout.png)
 
