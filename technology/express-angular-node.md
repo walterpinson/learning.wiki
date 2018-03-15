@@ -396,7 +396,7 @@ TBD
 ## Appendix
 ### Resources
 | Title | Description
-| :--- | :--- |:---
+| :--- | :---
 | [IdentityServer4][7] | Technology used to implement the LMS Portal IdP
 | [Passport][5] | Authentication middleware for node/express applications.
 
