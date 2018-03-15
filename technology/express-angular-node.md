@@ -183,7 +183,7 @@ In the code, above, the `res.render()` function takes two (2) parameters.  The f
 A user should not be able to get access to the SPA unless the user has been authenticated and has a current session.  Additionally, a logged in user should be able to log out and end the current session.
 
 ### Solution
-The LMS Portal authentication needs will be serviced by an LMS IDP built upon the IdentityServer v4 technology.  This product supports, both, OAuth2 and OIDC protocols.  As such, this application uses the [node-openid-client][4] to facilitate interactions with the client.
+The LMS Portal authentication needs will be serviced by an LMS IdP built upon the IdentityServer v4 technology.  This product supports, both, OAuth2 and OIDC protocols.  As such, this application uses the [node-openid-client][4] to facilitate interactions with the client.
 
 A very common middleware, [Passport][5], is used to facilitate authentication in node / express applications.  Passport has the notion of an authentication **strategy** and `node-openid-client` exposes a passport authentication strategy.
 
@@ -397,7 +397,7 @@ TBD
 ### Resources
 | Title | Description | URL
 | :--- | :--- |:---
-| | |
+| IdentityServer4 | Technology used to implement the LMS Portal IdP | http://docs.identityserver.io/en/release/
 
 
 [1]: https://rally1.rallydev.com/#/196260866788/detail/userstory/197880349980?fdp=true
