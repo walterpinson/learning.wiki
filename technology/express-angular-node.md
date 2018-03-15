@@ -280,13 +280,15 @@ When an authenticated user attempts to request a protected resource, the `isAuth
 app.get('/login', passport.authenticate('oidc', identityServerOptions));
 ```
 
-This invokes the passport authentication function using the named, `oidc`, strategy.  This begins the interaction with the LMS IdP.
+This invokes the passport authentication function using the named, `oidc`, strategy and begins the interaction with the LMS IdP.
 
-Initially, there are no cooies associated with the web application [http://localhost:5002].
+Initially, there are no cookies associated with the web application [http://localhost:5002].
 
 ![Starting Point](images/lms.s48696.node-cookies-start.png)
 
 ##### Initiating Login
+![Before Logging In](images/lms.s48696.node-cookies-pre-login.png)
+
 But once Passport initiates the protocol with the LMS IdP and determines that there is (a) no local session for the user and (b) no IdP session for the user, then the user is presented with the LMS IdP login page.  Notice that there are now two (2) cookies associated with the web application.
 
 | # | Name | Description
@@ -294,8 +296,6 @@ But once Passport initiates the protocol with the LMS IdP and determines that th
 | 1 | .AspNetCore.Antiforgery.Rq92-0ktxXo | LMS IdP anti-forgery cookie
 | 2 | connect.sid | Express session cookie
 
-
-![Before Logging In](images/lms.s48696.node-cookies-pre-login.png)
 
 ##### Login Complete
 ![After Logging In](images/lms.s48696.node-cookies-post-login.png)
