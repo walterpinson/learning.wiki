@@ -369,19 +369,19 @@ app.get('/signout-oidc', getLogoutCallbackCtrl);
 Calls to this route execute the `getLogoutCallbackCtrl()` controller function.
 
 ```javascript
-  function getLogoutCallbackCtrl(req, res, next) {
-    req.logout();
-    req.session.destroy((error) => {
-      if (error) {
-        console.log(error);
-        next(error);
-      }
-      res.clearCookie('connect.sid', {
-        path: '/',
-        httpOnly: true
-      }).redirect('/loggedOut');
-    });
-  }
+function getLogoutCallbackCtrl(req, res, next) {
+  req.logout();
+  req.session.destroy((error) => {
+    if (error) {
+      console.log(error);
+      next(error);
+    }
+    res.clearCookie('connect.sid', {
+      path: '/',
+      httpOnly: true
+    }).redirect('/loggedOut');
+  });
+}
 ```
 
 This function removes the `req.user` property, destroys the in-memory Express session, and deletes the session cookie.
