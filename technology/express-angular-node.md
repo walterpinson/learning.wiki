@@ -273,7 +273,7 @@ The strategy aceepts a callback method that is executed upon authentcation.  Thi
       })
 ```
 
-#### Login
+#### 3. Login
 When an authenticated user attempts to request a protected resource, the `isAuthenticated()` guard redirects them to the `/login` route.
 
 ```javascript
@@ -335,7 +335,7 @@ The SPA home page is currently a login page.  This will be addressed moving forw
 | 4 | idsrv | IdentityServer authentication cookie
 | 5 | idsrv.session | IdentityServer session cookie
 
-#### Logout (SLO)
+#### 4. Logout (SLO)
 A user must be authenticated in order to logout.  The `/logout` route is protected by the `isAuthenticated()` guard middleware.
 
 ```javascript
