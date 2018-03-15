@@ -395,9 +395,10 @@ TBD
 
 ## Appendix
 ### Resources
-| Title | Description | URL
+| Title | Description
 | :--- | :--- |:---
-| IdentityServer4 | Technology used to implement the LMS Portal IdP | http://docs.identityserver.io/en/release/
+| [IdentityServer4][7] | Technology used to implement the LMS Portal IdP
+| [Passport][5] | Authentication middleware for node/express applications.
 
 
 [1]: https://rally1.rallydev.com/#/196260866788/detail/userstory/197880349980?fdp=true
@@ -406,3 +407,4 @@ TBD
 [4]: https://github.com/panva/node-openid-client
 [5]: http://www.passportjs.org/
 [6]: https://support.cloudflare.com/hc/en-us/articles/200170156-What-does-the-Cloudflare-cfduid-cookie-do-
+[7]: http://docs.identityserver.io/en/release/
