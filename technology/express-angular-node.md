@@ -388,8 +388,10 @@ This function removes the `req.user` property, destroys the in-memory Express se
 
 ![After Logging Out](images/lms.s48696.node-cookies-logout.png)
 
-## Perceived Advantages
+Upon successful logout, all cookies are removed except the anti-forgery cookie.
 
+## Perceived Advantages
+TBD
 
 ## Appendix
 ### Resources
