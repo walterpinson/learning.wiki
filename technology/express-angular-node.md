@@ -179,7 +179,86 @@ In the code, above, the `res.render()` function takes two (2) parameters.  The f
 ```
 
 ## Authentication (SSO)
-### Session Management
+### Problem
+A user should not be able to get access to the SPA unless the user has been authenticated and has a current session.  Additionally, a logged in user should be able to log out and end the current session.
+
+### Solution
+The LMS Portal authentication needs will be serviced by an LMS IDP built upon the IdentityServer v4 technology.  This product supports, both, OAuth2 and OIDC protocols.  As such, this application uses the [node-openid-client][4] to facilitate interactions with the client.
+
+A very common middleware, [Passport][5], is used to facilitate authentication in node / express applications.  Passport has the notion of an authentication **strategy** and `node-openid-client` exposes a passport authentication strategy.
+
+The server configures a strategy, wires up the strategy as middleware, then wires up gaurd middleware to protect routes that require authentication.
+
+```javascript
+    return Issuer.discover(idp.endpoint) // => Promise
+    .then((lmsIssuer) => {
+        console.log('Discovered issuer %s', lmsIssuer);
+        var client = createClient(lmsIssuer);
+        return client;
+    })
+```
+
+Autodiscovery is used to find the OAuth2 / OpendID endpoints necessary for authentication and then create a client proxy.  This eliminates the need to hardcode such values.
+
+```javascript
+      .then((client) => {
+        let nonceLength = 32;
+        let nonce = crypto.randomBytes(Math.ceil(256))
+          .toString('base64')
+          .slice(0, nonceLength);
+        let redirectUri = `${server.baseUrl}:${server.port}${idp.callbackUriPath}`;
+        let postLogoutRedirectUri = `${server.baseUrl}:${server.port}${idp.logoutUriPath}`;
+  
+        var params = {
+          redirect_uri: redirectUri,
+          scope: 'openid profile',
+          response_mode: 'form_post',
+          response_type: 'code id_token',
+          nonce: nonce,
+          post_logout_redirect_uri: postLogoutRedirectUri
+        };
+
+        let passRequestToCallback = true;
+
+        var options = {
+          client,
+          params,
+          passRequestToCallback
+        };
+
+        var strategy = new OpenIdStrategy(options, (tokenset, userinfo, done) => {
+```
+
+Above, all of the pieces necessary to create a `node-openid-client` strategy are aseembled.  This includes a cryptographically secure pseudorandom string-based nonce.
+
+The strategy aceepts a callback method that is executed upon authentcation.  This is where the tokens are parsed and the user object is crafted and forwarded to the passport middleware for attachment to the request context.
+
+```javascript
+        var strategy = new OpenIdStrategy(options, (tokenset, userinfo, done) => {
+          console.debug('tokenset', tokenset);
+          console.debug('access_token', tokenset.access_token);
+          console.debug('id_token', tokenset.id_token);
+          console.debug('claims', tokenset.claims);
+          console.debug('userinfo', userinfo);
+
+          var user = {
+            username: userinfo.sub,
+            name: {
+              last: userinfo.family_name,
+              first: userinfo.given_name,
+              full: `${userinfo.given_name} ${userinfo.family_name}`
+            },
+            idToken: tokenset.id_token,
+            claims: tokenset.claims
+          };
+
+          return done(null, user);
+        });
+        return strategy;
+      })
+```
+
+#### Login
 ![Starting Point](images/lms.s48696.node-cookies-start.png)
 
 #### Initiating Login
@@ -188,8 +267,8 @@ In the code, above, the `res.render()` function takes two (2) parameters.  The f
 #### Login Complete
 ![After Logging In](images/lms.s48696.node-cookies-post-login.png)
 
-## Logout (SLO)
-### Session Management
+### Logout (SLO)
+
 ![After Logging Out](images/lms.s48696.node-cookies-logout.png)
 
 ## Perceived Advantages
@@ -205,3 +284,4 @@ In the code, above, the `res.render()` function takes two (2) parameters.  The f
 [1]: https://rally1.rallydev.com/#/196260866788/detail/userstory/197880349980?fdp=true
 [2]: https://github.com/tinganho/express-request-language
 [3]: http://ejs.co/
+[4]: https://github.com/panva/node-openid-client
