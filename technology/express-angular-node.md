@@ -398,8 +398,12 @@ TBD
 | Title | Description
 | :--- | :---
 | [IdentityServer4][7] | Technology used to implement the LMS Portal IdP
+| [Node.js][9] | Lightweight JavaScript runtime
+| [Express][8] | Web framework for Node.js
 | [Passport][5] | Authentication middleware for node/express applications.
-
+| [node-openid-client][10] | OpenID / OAuth2 proxy 
+| [OAuth2 Specification][11] | RFC 6749 and other specifications realted to OAuth2
+| [OIDC Specifications][12] | Specifications realated to OpenID Connect.
 
 [1]: https://rally1.rallydev.com/#/196260866788/detail/userstory/197880349980?fdp=true
 [2]: https://github.com/tinganho/express-request-language
@@ -408,3 +412,8 @@ TBD
 [5]: http://www.passportjs.org/
 [6]: https://support.cloudflare.com/hc/en-us/articles/200170156-What-does-the-Cloudflare-cfduid-cookie-do-
 [7]: http://docs.identityserver.io/en/release/
+[8]: https://expressjs.com/
+[9]: https://nodejs.org/en/
+[10]: https://github.com/panva/node-openid-client
+[11]: https://oauth.net/2/
+[12]: http://openid.net/developers/specs/
