@@ -298,7 +298,42 @@ But once Passport initiates the protocol with the LMS IdP and determines that th
 
 
 ##### Login Complete
+Upon successful login, the user is redirected back to the web application's authentication callback method.
+
+```javascript
+// IdentityServer4 callback handler
+app.post('/signin-oidc',
+  passport.authenticate('oidc', {failureRedirect: '/404'}),
+  postLoginCallbackCtrl
+);
+```
+
+The callback method associated with the Passport named, `'oidc'`, strategy is then called to handle the returned tokens.  Finally the `postLoginCallbackCtrl()` function is called.
+
+```javascript
+function postLoginCallbackCtrl(req, res, next) {
+  if (!req.user) {
+    throw new Error('user null');
+  }
+
+  var redirectUrl = '/';
+  res.redirect(redirectUrl);
+}
+```
+
+This method ensures that there is a user object associated wtih the request context prior to redirecting the user to the route that servces the SPA.  In a future implementation, we'd handle deep-linking, here.
+
 ![After Logging In](images/lms.s48696.node-cookies-post-login.png)
+
+The SPA home page is currently a login page.  This will be addressed moving forward as it makes no sense to be presented with a login page after the user has just logged in.  Notice that there are addtional cookies.
+
+| # | Name | Description
+| :---: | :--- | :---
+| 1 | .AspNetCore.Antiforgery.Rq92-0ktxXo | LMS IdP anti-forgery cookie
+| 2 | connect.sid | Express session cookie
+| 3 | __cfduid | [Cloudflare cookie][6]
+| 4 | idsrv | IdentityServer authentication cookie
+| 5 | idsrv.session | IdentityServer session cookie
 
 #### Logout (SLO)
 
@@ -318,3 +353,5 @@ But once Passport initiates the protocol with the LMS IdP and determines that th
 [2]: https://github.com/tinganho/express-request-language
 [3]: http://ejs.co/
 [4]: https://github.com/panva/node-openid-client
+[5]: http://www.passportjs.org/
+[6]: https://support.cloudflare.com/hc/en-us/articles/200170156-What-does-the-Cloudflare-cfduid-cookie-do-
