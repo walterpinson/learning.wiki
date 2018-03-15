@@ -189,6 +189,26 @@ A very common middleware, [Passport][5], is used to facilitate authentication in
 
 The server configures a strategy, wires up the strategy as middleware, then wires up gaurd middleware to protect routes that require authentication.
 
+#### 1. Protecting the SPA
+The middleware function, below, acts a guard and can be used to protect routes that are only accessible to authenticated users.
+
+```javascript
+function isAuthenticated(req, res, next) {
+  if (!req.isAuthenticated()) {
+    return res.redirect('login');
+  }
+  next();
+}
+```
+
+Below, is an example of how this guard is used to pretect the SPA.
+
+```javascript
+app.get('[/](index(.htm[l]?)?)?([^.]+)?', isAuthenticated, getClientCtrl);
+```
+
+#### 2. Configure the Authentication Strategy
+
 ```javascript
     return Issuer.discover(idp.endpoint) // => Promise
     .then((lmsIssuer) => {
@@ -235,11 +255,6 @@ The strategy aceepts a callback method that is executed upon authentcation.  Thi
 
 ```javascript
         var strategy = new OpenIdStrategy(options, (tokenset, userinfo, done) => {
-          console.debug('tokenset', tokenset);
-          console.debug('access_token', tokenset.access_token);
-          console.debug('id_token', tokenset.id_token);
-          console.debug('claims', tokenset.claims);
-          console.debug('userinfo', userinfo);
 
           var user = {
             username: userinfo.sub,
@@ -261,13 +276,13 @@ The strategy aceepts a callback method that is executed upon authentcation.  Thi
 #### Login
 ![Starting Point](images/lms.s48696.node-cookies-start.png)
 
-#### Initiating Login
+##### Initiating Login
 ![Before Logging In](images/lms.s48696.node-cookies-pre-login.png)
 
-#### Login Complete
+##### Login Complete
 ![After Logging In](images/lms.s48696.node-cookies-post-login.png)
 
-### Logout (SLO)
+#### Logout (SLO)
 
 ![After Logging Out](images/lms.s48696.node-cookies-logout.png)
 
