@@ -8,14 +8,14 @@
 
 ## Recommended Approach
 
-![LMS Portal Support Services Architecture](images/lms.s48696.architecture.client-support-services.png)
-
+###
 ## Recommended Architecture
+![LMS Portal Support Services Architecture](images/lms.s48696.architecture.client-support-services.png)
 
 ## Legacy Background
 
-### Database Table Dependency Chain
-![Description Dependencies](images/lms.s48696.translations.legacy-db-dependencies.png)
+### Translations Administrative UI
+![Translations Admin UI](images/lms.s48696.translations.legacy-ui.png)
 
 ### Transations Database Schema
 ![Translations DB Schema](images/lms.s48696.translations.legacy-db-schema.png)
@@ -26,8 +26,8 @@
 ### Translations Query Output
 ![Translations DB Query](images/lms.s48696.translations.legacy-description-table-output.png)
 
-### Translations Administrative UI
-![Translations Admin UI](images/lms.s48696.translations.legacy-ui.png)
+### Database Table Dependency Chain
+![Description Dependencies](images/lms.s48696.translations.legacy-db-dependencies.png)
 
 
 ## Appendix
