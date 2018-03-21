@@ -1,4 +1,4 @@
-# Portal Client: Acquiring Translated Override Label Strings
+# Portal Client: Translated Override Label Strings
 
 ### Contributors
 | Name | Email | Github
