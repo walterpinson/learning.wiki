@@ -6,4 +6,16 @@
 | Milan Cihoric | milan.cihoric@peoplefluent.com | @walterpinson
 | Walter Pinson | walter.pinson@peoplefluent.com | @pf-milan-cihoric
 
-## Topic #1
+## Recommended Approach
+
+## Recommended Architecture
+
+## Legacy Background
+
+
+## Appendix
+### Resources
+| Name | Description | URL
+| :--- | :--- | :---
+
+
