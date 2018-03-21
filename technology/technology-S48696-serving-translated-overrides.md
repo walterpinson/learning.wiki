@@ -6,6 +6,15 @@
 | Milan Cihoric | milan.cihoric@peoplefluent.com | @walterpinson
 | Walter Pinson | walter.pinson@peoplefluent.com | @pf-milan-cihoric
 
+## Overview
+### Translations Administration UI
+The LMS application has a standard configuration that includes default label strings for all user interface elements.  The LMS Administation applications allows users customize the application by overriding these default label strings.  Given that the application supports multiple languages, the user can override the default label strings for each of the deployed, supported languages.
+
+![Translations Admin UI](images/lms.s48696.translations.legacy-ui.png)
+
+### LMS Portal Ramifications
+The NEW! LMS Portal must also support this level of customization, though the Portal will not include any administrative features.  This means that the Portal must allow the legacy Administration tooling to collect the data required to customize and translate the Portal label strings.
+
 ## Recommended Approach
 
 ###
@@ -13,9 +22,6 @@
 ![LMS Portal Support Services Architecture](images/lms.s48696.architecture.client-support-services.png)
 
 ## Legacy Background
-
-### Translations Administrative UI
-![Translations Admin UI](images/lms.s48696.translations.legacy-ui.png)
 
 ### Transations Database Schema
 ![Translations DB Schema](images/lms.s48696.translations.legacy-db-schema.png)
