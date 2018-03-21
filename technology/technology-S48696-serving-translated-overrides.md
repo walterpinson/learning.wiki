@@ -15,19 +15,19 @@
 ## Legacy Background
 
 ### Database Table Dependency Chain
-![Description Dependencies](images/lms.s48696.translations.legacy-db-dependencies)
+![Description Dependencies](images/lms.s48696.translations.legacy-db-dependencies.png)
 
 ### Transations Database Schema
-![Translations DB Schema](images/lms.s48696.translations.legacy-db-schema)
+![Translations DB Schema](images/lms.s48696.translations.legacy-db-schema.png)
 
 ### Translations Query
-![Translations DB Join](images/lms.s48696.translations.legacy-table-join)
+![Translations DB Join](images/lms.s48696.translations.legacy-table-join.png)
 
 ### Translations Query Output
-![Translations DB Query](images/lms.s48696.translations.legacy-description-table-output)
+![Translations DB Query](images/lms.s48696.translations.legacy-description-table-output.png)
 
 ### Translations Administrative UI
-![Translations Admin UI](images/lms.s48696.translations.legacy-ui)
+![Translations Admin UI](images/lms.s48696.translations.legacy-ui.png)
 
 
 ## Appendix
