@@ -32,7 +32,9 @@
 
 ## Appendix
 ### Resources
-| Name | Description | URL
+| Name | Description
 | :--- | :--- | :---
+| [LMS-Translations][1] | The original documented analysis of the legacy translations feature.  The word doc is attached to user story [S48695][1]
 
 
+[1]: https://rally1.rallydev.com/#/196260866788d/detail/userstory/197880348204
