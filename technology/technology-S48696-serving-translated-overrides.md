@@ -33,7 +33,7 @@
 ## Appendix
 ### Resources
 | Name | Description
-| :--- | :--- | :---
+| :--- | :--- 
 | [LMS-Translations][1] | The original documented analysis of the legacy translations feature.  The word doc is attached to user story [S48695][1]
 
 
