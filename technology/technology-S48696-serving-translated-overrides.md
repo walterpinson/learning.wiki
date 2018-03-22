@@ -18,18 +18,25 @@ The NEW! LMS Portal must also support this level of customization, though the Po
 ### Problem
 The LMS Portal application's static resources are compiled at build-time and are served to the client's browser, based on preferred language.  The label string overrides are customer specific and, thus, dynamic.  
 
-NOTE: It 
-Though the LMS Portal application static resources are served to the 
-
 #### How Dynamic Must We Be?
 ##### Totally Dynamic
-We can be totally dynamic with label overrides.  By this, it is meant that the Portal application will display newly overriden label strings as soon as they are set by the user.
+Label string overrides can be totally dynamic.  By this, it is meant that the Portal application will display newly overriden label strings as soon as they are set by the user.
 
 ##### Session Dynamic
-We can be dynamic at the session boundary.  By this, it is meant that the Portal application will check for label string overrides when users starts their session.  If the label strings are changed in the middle of a users session, those overrides won't be reflected in the user's experience until the user's next session.
+Label string overrides can be dynamic at the session boundary.  By this, it is meant that the Portal application will check for label string overrides when users starts their session.  If the label strings are changed in the middle of a users session, those overrides won't be reflected in the user's experience until the user's next session.
 
 ## Recommended Approach
-Completely idependent application with data synchronization.  One way.
+There is not requirement to be totally dynamic.  It is acceptable that translated custom labels are refreshed at the begining of each user session.  Given the requirement, there are two possible approaches.
+
+1. Pull the localized custom strings from angular client.
+1. Push the localized custom strings from the web server.
+
+It has been determined that pushing the localized custom strings from the web server is not the best approach. Given the LMS architectue and frameworks, the push solution requires a higher level of effor than does the pull solution.  Therefore, the pull solution is recommended.
+
+### Pull Strings
+When the client application is initially served to the user agent, it makes a call to an API endpoint to retrieve the localized custom label override strings.  This will be done in the client initialization code.  From that point, prior to rendering each view, the application would check the cached resource to determine whether or not there was an override for each label.
+
+
 
 ### LMS Portal Client
 The LMS Portal Client is a single page application (SPA). 
