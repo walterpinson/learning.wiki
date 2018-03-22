@@ -25,7 +25,7 @@ Label string overrides can be totally dynamic.  By this, it is meant that the Po
 ##### Session Dynamic
 Label string overrides can be dynamic at the session boundary.  By this, it is meant that the Portal application will check for label string overrides when users starts their session.  If the label strings are changed in the middle of a users session, those overrides won't be reflected in the user's experience until the user's next session.
 
-## Recommended Approach
+## Recommended Approach (Recommended)
 There is no requirement to be totally dynamic.  It is acceptable that translated custom labels are refreshed at the begining of each user session.  Given the requirement, there are two possible approaches.
 
 1. Prepare static resources containing localized custom strings to be served by the web server.
