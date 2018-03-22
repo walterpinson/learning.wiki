@@ -59,10 +59,13 @@ Given a customer / tenant identifier and a language identifier, the custom trans
 
 #### API Signature
 ```curl
-GET -H "Authorization: Bearer <oauth_token>" https://localhost:5002/api/translations/en-us
+curl 
+-H "Authorization: Bearer <oauth_token>" \
+-H "Accept: application/json" \
+GET https://localhost:5002/api/translations/en-us
 ```
 
-- The local is passed as an input parameter on the API route.
+- The locale is passed as an input parameter on the API route.
 - The tenant ID is gleaned from the authentication token passed with the request.
 
 #### Payload
