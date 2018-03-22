@@ -25,7 +25,7 @@ Label string overrides can be totally dynamic.  By this, it is meant that the Po
 ##### Session Dynamic
 Label string overrides can be dynamic at the session boundary.  By this, it is meant that the Portal application will check for label string overrides when users starts their session.  If the label strings are changed in the middle of a users session, those overrides won't be reflected in the user's experience until the user's next session.
 
-## Recommended Approach (Recommended)
+## Recommended Approach
 There is no requirement to be totally dynamic.  It is acceptable that translated custom labels are refreshed at the begining of each user session.  Given the requirement, there are two possible approaches.
 
 1. Prepare static resources containing localized custom strings to be served by the web server.
@@ -36,7 +36,7 @@ It has been determined that producing static string resources is not the best ap
 ### Static String Resource
 When a user makes a request for the LMS Portal SPA, the back-end web server application identifies the user's tenant and preferred language.  With this information the back-end web application can obtain the override strings and package them into a JSON file to be served to the client.
 
-### Dynamic String API
+### Dynamic String API (Recommended)
 When the client application is initially served to the user agent, it makes a call to an API endpoint to retrieve the localized custom label override strings.  This will be done in the client initialization code.  From that point, prior to rendering each view, the application would check the cached resource to determine whether or not there was an override for each label.
 
 ## Recommended Architecture
