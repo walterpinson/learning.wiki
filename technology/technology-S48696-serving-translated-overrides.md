@@ -52,6 +52,20 @@ The LMS Portal Client consists of a single page application (SPA) supported by a
     1. Serve localized static resoruces
 1. Host support services (direct or proxy)
 
+### Data
+The LMS Portal client and all supporting services are designed in such a way that there is no direct dependency on legacy data stores.  This means that the new data stores can support multitenancy.  This also means that the client application and backe-end services have no direct integration with the legacy database and are, thus, the design of those systems suffers from no legacy constraints.
+
+#### Translation Table
+| Id | ElementId | Locale | Text
+| ---: | ---: | :---: | :---
+| b6eb5db6-30a0-4e54-9cc5-19c210381173 | 'login:username' | 'en-US' | 'Enter user name:'
+| {guid} | 'login:username' | 'en-CA' | 'Enter user name \'eh'
+| {guid} | 'login:username' | 'en-AU' | 'Oi! Enter user name, mate'
+
+
+#### Default Data
+Translations for all supported languages ins
+
 ### Multitenancy
 Seed the multitenant database.
 
