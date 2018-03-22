@@ -110,13 +110,15 @@ Serialized to a DynamoDB table, the Translation documents may look like the foll
 | af809d76-{guid} | 'login:username' | 'en-CA' | 'Enter user name \'eh'
 |fbdd8908-{guid} | 'login:username' | 'en-AU' | 'Oi! Enter user name, mate'
 
+#### Scope
+The legacy portal stores all translated strings in the database.  The legacy `SystemTranslation` table includes colums for both `DescriptionNo` and `OriginalDescriptionNo`.
+
+The LMS Portal does not need to retain the same data set as the legacy portal. The LMS Portal design calls for the translation vendor to produce [XLIFF files][2]; which is an translation industry tooling standard format. These files are the data store for the original translations.  Therefore, the LMS Portal need only store translated customized lables in the opeational data store.  This approach has obvious advantages.
 
 #### Default Data
 Seed the default data in each customer's legacy database.
 
 
-#### Default Data
-Translations for all supported languages ins
 
 ### Multitenancy
 Seed the multitenant database.
@@ -151,3 +153,4 @@ Seed the multitenant database.
 
 
 [1]: https://rally1.rallydev.com/#/196260866788d/detail/userstory/197880348204
+[2]: https://en.wikipedia.org/wiki/XLIFF
