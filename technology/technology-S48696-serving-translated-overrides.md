@@ -43,7 +43,14 @@ When the client application is initially served to the user agent, it makes a ca
 ![LMS Portal Support Services Architecture](images/lms.s48696.architecture.client-support-services.png)
 
 ### LMS Portal Client
-The LMS Portal Client is a single page application (SPA). The SPA is supported by a back-end web server that that hosts 
+The LMS Portal Client consists of a single page application (SPA) supported by a back-end web server.  The back-end web server has the following responsibilities:
+
+1. Facilitate SSO and SLO
+1. Support multitenancy
+1. Support localization
+    1. Serve localized SPA
+    1. Serve localized static resoruces
+1. Host support services (direct or proxy)
 
 ### Multitenancy
 Seed the multitenant database.
