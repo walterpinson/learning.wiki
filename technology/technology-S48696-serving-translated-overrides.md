@@ -1,10 +1,12 @@
 # Portal Client: Translated Override Label Strings
 
+**March 2018**
 ### Contributors
 | Name | Email | Github
 | :--- | :--- | :---
-| Milan Cihoric | milan.cihoric@peoplefluent.com | @walterpinson
-| Walter Pinson | walter.pinson@peoplefluent.com | @pf-milan-cihoric
+| Walter Pinson | walter.pinson@peoplefluent.com | @walterpinson
+| Milan Cihoric | milan.cihoric@peoplefluent.com | @pf-milan-cihoric
+
 
 ## Overview
 ### Translations Administration UI
@@ -52,7 +54,7 @@ The LMS Portal Client consists of a single page application (SPA) supported by a
     1. Serve localized static resoruces
 1. Host support services (direct or proxy)
 
-The LMS Portal client and all supporting services are designed in such a way that there is no direct dependency on legacy data stores.  This means that the new data stores can support multitenancy.  This also means that the client application and backe-end services have no direct integration with the legacy database and are, thus, the design of those systems suffers from no legacy constraints.
+The LMS Portal client and all supporting services are designed in such a way that there is no direct dependency on legacy data stores.  This means that the new data stores can support multitenancy.  This also means that the client application and back-end services have no direct integration with the legacy database and are, thus, the design of those systems suffers from no legacy constraints.
 
 ### LMS Support Translation Service
 Given a customer / tenant identifier and a language identifier, the custom translation service will respond with a JSON payload containing all of the overrides for the client application.
@@ -81,16 +83,27 @@ GET https://localhost:5002/api/translations/en-us
         "text": "Enter password:"
     },
     {
-        "elementId": "login:loginbutton",
+        "elementId": "login:button",
         "text": "Login!"
     }
 ]
 ```
 
-### Data
+### Data Considerations
+Sticking with the DDD, domain driven approach, a Translation entity might look like the following:
 
+```c#
+public interface Translation
+{
+    Guid Id { get; set; }
+    string ElementId { get; set; }
+    string Locale { get; set; }
+    string Text { get; set; } 
+}
+```
 
-#### Translation Table
+Serialized to a DynamoDB table, the Translation documents may look like the following:
+
 | Id | ElementId | Locale | Text
 | :--- | :--- | :---: | :---
 | b6eb5db6-{guid} | 'login:username' | 'en-US' | 'Enter user name:'
@@ -99,13 +112,15 @@ GET https://localhost:5002/api/translations/en-us
 
 
 #### Default Data
+Seed the default data in each customer's legacy database.
+
+
+#### Default Data
 Translations for all supported languages ins
 
 ### Multitenancy
 Seed the multitenant database.
 
-### Default Data
-Seed the default data in each customer's legacy database.
 
 ### One-Way Synchronization
 ### Data Consistency
@@ -115,7 +130,7 @@ Seed the default data in each customer's legacy database.
 
 ## Legacy Background
 
-### Transations Database Schema
+### Transactions Database Schema
 ![Translations DB Schema](images/lms.s48696.translations.legacy-db-schema.png)
 
 ### Translations Query
