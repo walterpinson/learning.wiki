@@ -26,20 +26,24 @@ Label string overrides can be totally dynamic.  By this, it is meant that the Po
 Label string overrides can be dynamic at the session boundary.  By this, it is meant that the Portal application will check for label string overrides when users starts their session.  If the label strings are changed in the middle of a users session, those overrides won't be reflected in the user's experience until the user's next session.
 
 ## Recommended Approach
-There is not requirement to be totally dynamic.  It is acceptable that translated custom labels are refreshed at the begining of each user session.  Given the requirement, there are two possible approaches.
+There is no requirement to be totally dynamic.  It is acceptable that translated custom labels are refreshed at the begining of each user session.  Given the requirement, there are two possible approaches.
 
-1. Pull the localized custom strings from angular client.
-1. Push the localized custom strings from the web server.
+1. Prepare static resources containing localized custom strings to be served by the web server.
+1. Client application pulls the localized custom strings dynamically from an API.
 
-It has been determined that pushing the localized custom strings from the web server is not the best approach. Given the LMS architectue and frameworks, the push solution requires a higher level of effor than does the pull solution.  Therefore, the pull solution is recommended.
+It has been determined that producing static string resources is not the best approach. Given the LMS architectue and frameworks, this approach requires a higher level of effort than does the dynamic string API solution.  Therefore, the dynamic string API approach is recommended.
 
-### Pull Strings
+### Static String Resource
+When a user makes a request for the LMS Portal SPA, the back-end web server application identifies the user's tenant and preferred language.  With this information the back-end web application can obtain the override strings and package them into a JSON file to be served to the client.
+
+### Dynamic String API
 When the client application is initially served to the user agent, it makes a call to an API endpoint to retrieve the localized custom label override strings.  This will be done in the client initialization code.  From that point, prior to rendering each view, the application would check the cached resource to determine whether or not there was an override for each label.
 
-
+## Recommended Architecture
+![LMS Portal Support Services Architecture](images/lms.s48696.architecture.client-support-services.png)
 
 ### LMS Portal Client
-The LMS Portal Client is a single page application (SPA). 
+The LMS Portal Client is a single page application (SPA). The SPA is supported by a back-end web server that that hosts 
 
 ### Multitenancy
 Seed the multitenant database.
@@ -52,9 +56,6 @@ Seed the default data in each customer's legacy database.
 
 ### Data Synchronization
 
-###
-## Recommended Architecture
-![LMS Portal Support Services Architecture](images/lms.s48696.architecture.client-support-services.png)
 
 ## Legacy Background
 
