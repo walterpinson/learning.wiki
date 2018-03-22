@@ -58,9 +58,9 @@ The LMS Portal client and all supporting services are designed in such a way tha
 #### Translation Table
 | Id | ElementId | Locale | Text
 | ---: | ---: | :---: | :---
-| b6eb5db6-30a0-4e54-9cc5-19c210381173 | 'login:username' | 'en-US' | 'Enter user name:'
-| {guid} | 'login:username' | 'en-CA' | 'Enter user name \'eh'
-| {guid} | 'login:username' | 'en-AU' | 'Oi! Enter user name, mate'
+| b6eb5db6-{guid} | 'login:username' | 'en-US' | 'Enter user name:'
+| af809d76-{guid} | 'login:username' | 'en-CA' | 'Enter user name \'eh'
+|fbdd8908-{guid} | 'login:username' | 'en-AU' | 'Oi! Enter user name, mate'
 
 
 #### Default Data
