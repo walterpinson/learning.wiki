@@ -52,12 +52,44 @@ The LMS Portal Client consists of a single page application (SPA) supported by a
     1. Serve localized static resoruces
 1. Host support services (direct or proxy)
 
-### Data
 The LMS Portal client and all supporting services are designed in such a way that there is no direct dependency on legacy data stores.  This means that the new data stores can support multitenancy.  This also means that the client application and backe-end services have no direct integration with the legacy database and are, thus, the design of those systems suffers from no legacy constraints.
+
+### LMS Support Translation Service
+Given a customer / tenant identifier and a language identifier, the custom translation service will respond with a JSON payload containing all of the overrides for the client application.
+
+#### API Signature
+```curl
+GET -H "Authorization: Bearer <oauth_token>" https://localhost:5002/api/translations/en-us
+```
+
+- The local is passed as an input parameter on the API route.
+- The tenant ID is gleaned from the authentication token passed with the request.
+
+#### Payload
+
+```json
+[
+    {
+        "elementId": "login:username",
+        "text": "Enter user name:"
+    },
+    {
+        "elementId": "login:password",
+        "text": "Enter password:"
+    },
+    {
+        "elementId": "login:loginbutton",
+        "text": "Login!"
+    }
+]
+```
+
+### Data
+
 
 #### Translation Table
 | Id | ElementId | Locale | Text
-| ---: | ---: | :---: | :---
+| :--- | :--- | :---: | :---
 | b6eb5db6-{guid} | 'login:username' | 'en-US' | 'Enter user name:'
 | af809d76-{guid} | 'login:username' | 'en-CA' | 'Enter user name \'eh'
 |fbdd8908-{guid} | 'login:username' | 'en-AU' | 'Oi! Enter user name, mate'
