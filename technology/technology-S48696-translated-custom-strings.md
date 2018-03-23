@@ -1,4 +1,4 @@
-# Portal Client: Translated Override Label Strings
+# Portal Client: Translated Custom Strings
 
 **March 2018**
 ### Contributors

@@ -3,4 +3,4 @@
 * [DynamoDB Analysis](technology-dynamodb-analysis)
 * [Automated UI Testing](automated-ui-testing)
 * [Serving Portal Client with (M)EAN Stack](technology-S48696-express-angular-node)
-* [Portal Client: Acquiring Translated Override Label Strings](technology-S48696-serving-translated-overrides)
+* [Portal Client: Translated Custom Strings](technology-S48696-translated-custom-strings)
