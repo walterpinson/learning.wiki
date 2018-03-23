@@ -64,26 +64,27 @@ Given a customer / tenant identifier and a language identifier, the custom trans
 curl 
 -H "Authorization: Bearer <oauth_token>" \
 -H "Accept: application/json" \
-GET https://localhost:5002/api/customstrings/en-us
+-H "Accept-Langauge: en-US" \
+GET https://localhost:5002/api/customstrings
 ```
 
-- The locale is passed as an input parameter on the API route.
 - The tenant ID is gleaned from the authentication token passed with the request.
+- The locale is either gleaned from the authentication token or the Accept-Language header.
 
 #### Payload
 
 ```json
 [
     {
-        "elementId": "login:username",
+        "key": "login:username",
         "text": "Enter user name:"
     },
     {
-        "elementId": "login:password",
+        "key": "login:password",
         "text": "Enter password:"
     },
     {
-        "elementId": "login:button",
+        "key": "login:button",
         "text": "Login!"
     }
 ]
@@ -96,7 +97,7 @@ Sticking with the DDD, domain driven approach, a CustomString entity might look 
 public interface CustomString
 {
     Guid Id { get; set; }
-    string ElementId { get; set; }
+    string Key { get; set; }
     string Locale { get; set; }
     string Text { get; set; } 
 }
@@ -104,7 +105,7 @@ public interface CustomString
 
 Serialized to a DynamoDB table, the CustomString documents may look like the following:
 
-| Id | ElementId | Locale | Text
+| Id | Key | Locale | Text
 | :--- | :--- | :---: | :---
 | b6eb5db6-{guid} | 'login:username' | 'en-US' | 'Enter user name:'
 | af809d76-{guid} | 'login:username' | 'en-CA' | 'Enter user name \'eh'
@@ -116,10 +117,10 @@ The legacy portal stores all translated strings in the database.  The legacy `Sy
 The LMS Portal does not need to retain the same data set as the legacy portal. The LMS Portal design calls for the translation vendor to produce [XLIFF files][2]; which is an translation industry tooling standard format. These files are the data store for the original translations.  Therefore, the LMS Portal need only store translated customized lables in the opeational data store.  This approach has obvious advantages.
 
 #### Administration
-Administration features are outside the scope of the current release.  Therefore, the LMS Portal will rely on the legacy admin tooling to allow users to override the default labels / strings.  
+Administration features are outside the scope of the current release.  Therefore, the LMS Portal will rely on the legacy admin tooling to allow users to override the default labels / strings.  When a user overrides an LMS Portal string in the legacy admin user interface, a process will be kicked off to add or update a CustomString via the /customstrings API.
 
 ##### Customizable Elements
-On the LMS Portal, there will be a lookup table that identifies every customizable translatable element.
+On the LMS Portal, there will be a lookup table that identifies every customizable translatable element.  This table will serve as the systeem of record for LMS Portal customizable strings.
 
 <caption>[CustomizeableElements]</caption>
 
@@ -135,24 +136,51 @@ A related table will have to be created in the legacy LMS database. [NOTE: I hav
 | :--- | :---
 | 5988 | 674f78a9-ca3f-41de-8376-bd1dec16c94b
 
-This data require one-way synchronization from LmsPortalDB => LegacyDB.  Real-time synchronization is not necessary.  The only time data will be added to or removed from these tables is when the LMS Portal user inteface changes.  And that will require a new deployment.  So this data will only ever need to be sync'd during new version deployments that include user interface changes.  The synchronization of these tables should likely be made part of the LMS Portal deployment process.
+#### Data Synchronization (Half-Duplex)
+Data related to this feature need only be synchronized one-way 
 
-The SystemTranslation_CustomizableElement table can be used 
+##### LMS Portal => Legacy
+This data requires one-way synchronization from LmsPortalDB => LegacyDB.  Real-time synchronization is not necessary.  The only time data will be added to or removed from these tables is when the LMS Portal user inteface changes.  And that will require a new deployment.  So this data will only ever need to be sync'd during new version deployments that include user interface changes.  The synchronization of these tables should likely be made part of the LMS Portal deployment process.
 
-#### Default Data
-Seed the default data in each customer's legacy database.
+##### Legacy => LMS Portal
+When a user oveerrides the value of a localized string in the legacy admin application, that data must be immediately sent to the LMS Portal application. This can be achieved with a trigger and/or a stand-alone SSIS package.  The synchronization mechanism will have to POST or PUT to the /customstrings endpoint.
 
+```curl
+curl 
+-H "Authorization: Bearer <oauth_token>" \
+-H "Accept: application/json" \
+-H "Content-Type: application/json" \
+POST https://localhost/api/customstrings \
+-d '{"key": "login:username", "locale": "en-US","text": "Enter user name:"}'
+```
 
+A HEAD call can be used to determine if the element has already been customized.
+
+```curl
+curl 
+-H "Authorization: Bearer <oauth_token>" \
+-H "Accept: application/json" \
+-H "Accept-Langauge: en-US" \
+HEAD https://localhost/api/customstrings/674f78a9-ca3f-41de-8376-bd1dec16c94b
+```
+
+If a string has already been customized, a PUT call be used to modify the existing customization.
+
+```curl
+curl 
+-H "Authorization: Bearer <oauth_token>" \
+-H "Accept: application/json" \
+-H "Content-Type: application/json" \
+-H "Accept-Langauge: en-US" \
+PUT https://localhost/api/customstrings/674f78a9-ca3f-41de-8376-bd1dec16c94b \
+-d '{"key": "login:username", "locale": "en-US","text": "Enter user name:"}'
+```
+
+#### Default Data / Seed Data
+There will be no CustomStrings for new deployments.  Therefore the /customstrings API will return an empty collection given the new customer's tenant ID and language.  This will change as soon as the customer (or customer agent) begins to override default strings.
 
 ### Multitenancy
 Seed the multitenant database.
-
-
-### One-Way Synchronization
-### Data Consistency
-
-### Data Synchronization
-
 
 ## Legacy Background
 
