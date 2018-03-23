@@ -12,6 +12,8 @@
 ### Translations Administration UI
 The LMS application has a standard configuration that includes default label strings for all user interface elements.  The LMS Administation application allows users customize the application by overriding these default label strings.  Given that the application supports multiple languages, the user can override the default label strings for each of the deployed, supported languages.
 
+> Located at Administration>Settings>Globalization.
+
 ![Translations Admin UI](images/lms.s48696.translations.legacy-ui.png)
 
 ### LMS Portal Ramifications
@@ -182,7 +184,7 @@ There will be no CustomStrings for new deployments.  Therefore the /customstring
 #### Multitenancy
 This feature is multi-tenant-aware and, therefore, the persistence mechanism must also be.  Given the DDD approach this means that the feature design effort will yield an entity that will look similar to one of the following.
 
-##### Tenant Reference
+##### Tenant Referencing
 ```c#
 public interface CustomString
 {
@@ -210,6 +212,8 @@ public interface CustomString
     string Text { get; set; } 
 }
 ```
+
+The most appropriate design will be the one that best matches the typical user pattern.
 
 ## Legacy Background
 
