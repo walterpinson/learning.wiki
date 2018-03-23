@@ -64,7 +64,7 @@ Given a customer / tenant identifier and a language identifier, the custom trans
 curl 
 -H "Authorization: Bearer <oauth_token>" \
 -H "Accept: application/json" \
-GET https://localhost:5002/api/translations/en-us
+GET https://localhost:5002/api/customstrings/en-us
 ```
 
 - The locale is passed as an input parameter on the API route.
@@ -90,10 +90,10 @@ GET https://localhost:5002/api/translations/en-us
 ```
 
 ### Data Considerations
-Sticking with the DDD, domain driven approach, a Translation entity might look like the following:
+Sticking with the DDD, domain driven approach, a CustomString entity might look like the following:
 
 ```c#
-public interface Translation
+public interface CustomString
 {
     Guid Id { get; set; }
     string ElementId { get; set; }
@@ -102,7 +102,7 @@ public interface Translation
 }
 ```
 
-Serialized to a DynamoDB table, the Translation documents may look like the following:
+Serialized to a DynamoDB table, the CustomString documents may look like the following:
 
 | Id | ElementId | Locale | Text
 | :--- | :--- | :---: | :---
@@ -110,10 +110,32 @@ Serialized to a DynamoDB table, the Translation documents may look like the foll
 | af809d76-{guid} | 'login:username' | 'en-CA' | 'Enter user name \'eh'
 |fbdd8908-{guid} | 'login:username' | 'en-AU' | 'Oi! Enter user name, mate'
 
-#### Scope
+#### Scope of Data
 The legacy portal stores all translated strings in the database.  The legacy `SystemTranslation` table includes colums for both `DescriptionNo` and `OriginalDescriptionNo`.
 
 The LMS Portal does not need to retain the same data set as the legacy portal. The LMS Portal design calls for the translation vendor to produce [XLIFF files][2]; which is an translation industry tooling standard format. These files are the data store for the original translations.  Therefore, the LMS Portal need only store translated customized lables in the opeational data store.  This approach has obvious advantages.
+
+#### Administration
+Administration features are outside the scope of the current release.  Therefore, the LMS Portal will rely on the legacy admin tooling to allow users to override the default labels / strings.  
+
+##### Customizable Elements
+On the LMS Portal, there will be a lookup table that identifies every customizable translatable element.
+
+[CustomizeableElements]
+| Id | Key | Notes
+| :--- | :--- | :---
+| 674f78a9-ca3f-41de-8376-bd1dec16c94b | 'first:second:third' | Can put notes here if there are any.
+
+A related table will have to be created in the legacy LMS database. [NOTE: I have left off administrative support columns for the sake of brevity.]
+
+[SystemTranslation_CustomizableElement]
+| SystemTranslationNo | CustomizableElementId
+| :--- | :---
+| 5988 | 674f78a9-ca3f-41de-8376-bd1dec16c94b
+
+This data require one-way synchronization from LmsPortalDB => LegacyDB.  Real-time synchronization is not necessary.  The only time data will be added to or removed from these tables is when the LMS Portal user inteface changes.  And that will require a new deployment.  So this data will only ever need to be sync'd during new version deployments that include user interface changes.  The synchronization of these tables should likely be made part of the LMS Portal deployment process.
+
+The SystemTranslation_CustomizableElement table can be used 
 
 #### Default Data
 Seed the default data in each customer's legacy database.
