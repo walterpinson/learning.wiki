@@ -122,19 +122,20 @@ Administration features are outside the scope of the current release.  Therefore
 ##### Customizable Elements
 On the LMS Portal, there will be a lookup table that identifies every customizable translatable element.  This table will serve as the systeem of record for LMS Portal customizable strings.
 
-<caption>[CustomizeableElements]</caption>
-
 | Id | Key | Notes
 | :--- | :--- | :---
 | 674f78a9-ca3f-41de-8376-bd1dec16c94b | 'first:second:third' | Can put notes here if there are any.
 
+<caption>[CustomizeableElements]</caption>
+
 A related table will have to be created in the legacy LMS database. [NOTE: I have left off administrative support columns for the sake of brevity.]
 
-<caption>[SystemTranslation_CustomizableElement]</caption>
 
 | SystemTranslationNo | CustomizableElementId
 | :--- | :---
 | 5988 | 674f78a9-ca3f-41de-8376-bd1dec16c94b
+
+<caption>[SystemTranslation_CustomizableElement]</caption>
 
 #### Data Synchronization (Half-Duplex)
 Data related to this feature need only be synchronized one-way 
