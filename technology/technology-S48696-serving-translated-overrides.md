@@ -256,6 +256,10 @@ When one language is customized following happens:
 ### Database Table Dependency Chain
 ![Description Dependencies](images/lms.s48696.translations.legacy-db-dependencies.png)
 
+Many other tables depend on this table and it is join table to Description. On my opinion, for our scope SystemTranslation is what we need to focus.
+
+- `DescriptionNumber` is the key/join table
+- `Description` contains the actual translations
 
 ## Appendix
 ### Resources
