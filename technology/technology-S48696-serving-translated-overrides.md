@@ -143,7 +143,7 @@ Data related to this feature need only be synchronized one-way
 This data requires one-way synchronization from LmsPortalDB => LegacyDB.  Real-time synchronization is not necessary.  The only time data will be added to or removed from these tables is when the LMS Portal user inteface changes.  And that will require a new deployment.  So this data will only ever need to be sync'd during new version deployments that include user interface changes.  The synchronization of these tables should likely be made part of the LMS Portal deployment process.
 
 ##### Legacy => LMS Portal
-When a user oveerrides the value of a localized string in the legacy admin application, that data must be immediately sent to the LMS Portal application. This can be achieved with a trigger and/or a stand-alone SSIS package.  The synchronization mechanism will have to POST or PUT to the /customstrings endpoint.
+When a user oveerrides the value of a localized string in the legacy admin application, that data must be immediately sent to the LMS Portal application. This can be achieved with a trigger and/or a stand-alone SSIS package.  The synchronization mechanism will have to `POST` or `PUT` to the /customstrings endpoint.
 
 ```curl
 curl 
@@ -154,7 +154,7 @@ POST https://localhost/api/customstrings \
 -d '{"key": "login:username", "locale": "en-US","text": "Enter user name:"}'
 ```
 
-A HEAD call can be used to determine if the element has already been customized.
+A `HEAD` call can be used to determine if the element has already been customized.
 
 ```curl
 curl 
@@ -164,7 +164,7 @@ curl
 HEAD https://localhost/api/customstrings/674f78a9-ca3f-41de-8376-bd1dec16c94b
 ```
 
-If a string has already been customized, a PUT call be used to modify the existing customization.
+If a string has already been customized, a `PUT` call be used to modify the existing customization.
 
 ```curl
 curl 
@@ -179,8 +179,37 @@ PUT https://localhost/api/customstrings/674f78a9-ca3f-41de-8376-bd1dec16c94b \
 #### Default Data / Seed Data
 There will be no CustomStrings for new deployments.  Therefore the /customstrings API will return an empty collection given the new customer's tenant ID and language.  This will change as soon as the customer (or customer agent) begins to override default strings.
 
-### Multitenancy
-Seed the multitenant database.
+#### Multitenancy
+This feature is multi-tenant-aware and, therefore, the persistence mechanism must also be.  Given the DDD approach this means that the feature design effort will yield an entity that will look similar to one of the following.
+
+##### Tenant Reference
+```c#
+public interface CustomString
+{
+    Guid Id { get; set; }
+    string Key { get; set; }
+    string Locale { get; set; }
+    string Text { get; set; } 
+    Guid CustomerId { get; set; }
+}
+```
+
+##### Tenant Contained
+```c#
+public interface Customer
+{
+    Guid Id { get; set; }
+    IList<CustomString> CustomStrings { get; set; }
+}
+
+public interface CustomString
+{
+    Guid Id { get; set; }
+    string Key { get; set; }
+    string Locale { get; set; }
+    string Text { get; set; } 
+}
+```
 
 ## Legacy Background
 
