@@ -2,7 +2,7 @@
 
 **March 2018**
 ### Contributors
-| Name | Email | Github
+| Name | Email | GitHub
 | :--- | :--- | :---
 | Walter Pinson | walter.pinson@peoplefluent.com | @walterpinson
 | Milan Cihoric | milan.cihoric@peoplefluent.com | @pf-milan-cihoric
@@ -73,7 +73,7 @@ GET https://localhost:5002/api/customstrings
 - The tenant ID is gleaned from the authentication token passed with the request.
 - The locale is either gleaned from the authentication token or the Accept-Language header.
 
-#### Payload
+#### Response Payload
 
 ```json
 [
@@ -220,10 +220,37 @@ The most appropriate design will be the one that best matches the typical user p
 ### Transactions Database Schema
 ![Translations DB Schema](images/lms.s48696.translations.legacy-db-schema.png)
 
+SystemTranslations define resources.
+- SystemTranslationNo – this value is used as resource key and in code it is used like 
+    ```c#
+    GetTranslation("systemtranslation", "598")
+    ```
+    or like
+    ```html
+    <ed:Label runat="server" Text="$resources:systemtranslation, 598;systemtranslation, 1574" ></ed:Label>
+    ```
+    - Nice to have:
+        - readable keys
+        - context in which label is used 
+- DescriptionNo	
+    - references Discription table and value is the same as OriginalDescriptionNumber until customer add custom translation. 
+    - After modification new record is created in Description table and this field will reference that id.
+- Status is always 0
+- OriginalDescriptionNo 
+    – points to system predefined descriptions in Description table 
+    – hopefully these are the same across databases.
+- TranslationType – always 0 
+
+
 ### Translations Query
 ![Translations DB Join](images/lms.s48696.translations.legacy-table-join.png)
 
 ### Translations Query Output
+When one language is customized following happens:
+1. New record is added to DescriptionNumber table (e.g. with field No = 7208)
+1. SystemTranslation table is updated DescriptionNo = 7208
+1. New records are added to Description table (for every language) with DescriptionNo = 7208
+
 ![Translations DB Query](images/lms.s48696.translations.legacy-description-table-output.png)
 
 ### Database Table Dependency Chain
