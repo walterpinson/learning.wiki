@@ -47,9 +47,15 @@ The important this is that the user include all scopes necessary to perform the 
 
 ### Authorization Request Parameters
 #### Overview
-Unfortunately, the Postman Get New Access Token dialog box does not contain input fields for all of the settings that need to be sent to the LMS IdP.  To get around this shortcoming, additional values have to be set on the Auth URL query string.
+The Postman, Get New Access Token dialog box does not contain input fields for all of the settings that need to be sent to the LMS IdP.  To get around this shortcoming, additional values have to be set directly on the Auth URL query string.
 
 #### acr_values
+##### tenant
+The LMS Portal is a multitenant application.  And the IdP needs to know against which tenant the user must be authenticated. This is achieved by placing an acr_values parameter on the authorization URL query string: ```acr_values=tenant:contoso```.
+
+##### idp
+The LMS Portal supports stand-alone mode, where it leverages native authentication.  But it also support integrated mode, where the application is integrated with the Productivity Platform.  In the case of the latter, the user must indicate that authentication is to occur against the iPaaS IdP.  This is achieved by placing an acr_values parameter on the authorization URL query string: ```acr_values=idp:ipaas```.
+
 #### response_type
 #### nonce
 
