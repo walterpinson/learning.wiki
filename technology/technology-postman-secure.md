@@ -19,6 +19,9 @@ The user / application tells the IdP what types of tokens it is interested in ba
 It is also important to keep mind that when an ```id_token``` is requested in the context of the Implicit Grant flow, a nonce must be provided.
 
 ## Postman
+![Get New Access Token Button](images/lms.technology.postman-get-new-access-token-button.png)
+
+Prior to calling an LMS Portal API inside Postman, the user should click the **Get New Access Token** button.  The user is then presented with the following screen.
 
 ![Get New Access Token](images/lms.technology.postsman-request-token.png)
 
