@@ -10,7 +10,7 @@ In order to manually test the secured APIs, a valid OAuth authorization token mu
 
 ## Postman
 
-![Get New Access Token](lms.technology.postsman-request-token.png)
+![Get New Access Token](images/lms.technology.postsman-request-token.png)
 
 ### Scopes
 
@@ -28,3 +28,6 @@ In order to manually test the secured APIs, a valid OAuth authorization token mu
 | [Authorize Endpoint][1] | IdentityServer4 documentation for its support for OIDC and OAuth2 authorization request parameters
 
 [1]: http://docs.identityserver.io/en/release/endpoints/authorize.html
+
+
+https://github.com/PeopleFluent/lms-docs/wiki/lms.technology.postsman-request-token.png
