@@ -19,6 +19,8 @@ The user / application tells the IdP what types of tokens it is interested in ba
 It is also important to keep mind that when an ```id_token``` is requested in the context of the Implicit Grant flow, a nonce must be provided.
 
 ## Postman
+This document is a Peoplefluent LMS supplemental.  For comprehensive documentation, please read the complete tutorial on [Postman Authorization][2].
+
 ![Get New Access Token Button](images/lms.technology.postman-get-new-access-token-button.png)
 
 Prior to calling an LMS Portal API inside Postman, the user should click the **Get New Access Token** button.  The user is then presented with the following screen.
@@ -67,3 +69,4 @@ The LMS Portal supports stand-alone mode, where it leverages native authenticati
 | [Authorize Endpoint][1] | IdentityServer4 documentation for its support for OIDC and OAuth2 authorization request parameters
 
 [1]: http://docs.identityserver.io/en/release/endpoints/authorize.html
+[2]: https://www.getpostman.com/docs/v6/postman/sending_api_requests/authorization
