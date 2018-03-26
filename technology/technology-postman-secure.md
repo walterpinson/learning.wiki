@@ -31,9 +31,9 @@ The following table provides guidance on how to copmlete the new access token re
 
 | Field Name | Information
 | :--- | :---
-| Token Name | Blah
+| Token Name | This can be whatever you want it to be.  Label used to identify tokens meant for a particular use.
 | Grant Type | Implicit
-| Callback URL | blah
+| Callback URL | This must be the Postman callback.  https://www.getpostman.com/oauth2/callback
 | Auth URL | See **Authorization Request Parameters**, below.
 | Client ID | postman-test
 | Client Secret | empty guid
@@ -59,7 +59,16 @@ The LMS Portal is a multitenant application.  And the IdP needs to know against 
 The LMS Portal supports stand-alone mode, where it leverages native authentication.  But it also support integrated mode, where the application is integrated with the Productivity Platform.  In the case of the latter, the user must indicate that authentication is to occur against the iPaaS IdP.  This is achieved by placing an acr_values parameter on the authorization URL query string: ```acr_values=idp:ipaas```.
 
 #### response_type
+The ```response_type``` parameter is how the user conveys to the IdP which types of tokens are being requested (and which OAuth2 authorization flow is being initiated).
+
+In the context of the Implicit Grant flow, the user can request any combination of ```token``` and ```id_token```.
+
+- ```token```
+- ```id_token```
+- ```token id_token```
+
 #### nonce
+When an id_token is requested in the Implicit Grant flow context, the LMS IdP requires a nonce.  In cryptography, a nonce is an arbitrary number that can only be used once.  LMS Portal client applications should send and track nonces in order to defend against replay attacks.
 
 ## Appendix 
 ### Resources
