@@ -47,6 +47,8 @@ The important this is that the user include all scopes necessary to perform the 
 
 ### Authorization Request Parameters
 #### Overview
+Unfortunately, the Postman Get New Access Token dialog box does not contain input fields for all of the settings that need to be sent to the LMS IdP.  To get around this shortcoming, additional values have to be set on the Auth URL query string.
+
 #### acr_values
 #### response_type
 #### nonce
