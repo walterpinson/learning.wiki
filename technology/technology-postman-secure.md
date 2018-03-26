@@ -23,7 +23,7 @@ It is also important to keep mind that when an ```id_token``` is requested in th
 
 Prior to calling an LMS Portal API inside Postman, the user should click the **Get New Access Token** button.  The user is then presented with the following screen.
 
-![Get New Access Token](images/lms.technology.postsman-request-token.png)
+![Get New Access Token](images/lms.technology.postman-request-token.png)
 
 ### Scopes
 
@@ -41,6 +41,3 @@ Prior to calling an LMS Portal API inside Postman, the user should click the **G
 | [Authorize Endpoint][1] | IdentityServer4 documentation for its support for OIDC and OAuth2 authorization request parameters
 
 [1]: http://docs.identityserver.io/en/release/endpoints/authorize.html
-
-
-https://github.com/PeopleFluent/lms-docs/wiki/lms.technology.postsman-request-token.png
