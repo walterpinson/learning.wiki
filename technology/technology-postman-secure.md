@@ -25,7 +25,25 @@ Prior to calling an LMS Portal API inside Postman, the user should click the **G
 
 ![Get New Access Token](images/lms.technology.postman-request-token.png)
 
+The following table provides guidance on how to copmlete the new access token request form.
+
+| Field Name | Information
+| :--- | :---
+| Token Name | Blah
+| Grant Type | Implicit
+| Callback URL | blah
+| Auth URL | See **Authorization Request Parameters**, below.
+| Client ID | postman-test
+| Client Secret | empty guid
+| Scope | See **Scopes**, below.
+| State | Leave it empty
+| Client Authentication | Send as Basic Auth header
+
+
 ### Scopes
+Scopes will determine which APIs the user can and cannot call.  Each API defines its own scopes and there are mechanisms for associating users with scopes that are beyond the *scope* of this document.
+
+The important this is that the user include all scopes necessary to perform the desired operations in the access token request scope field.
 
 ### Authorization Request Parameters
 #### Overview
