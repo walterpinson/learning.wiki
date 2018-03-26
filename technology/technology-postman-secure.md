@@ -76,6 +76,7 @@ When an id_token is requested in the Implicit Grant flow context, the LMS IdP re
 | Name | Description 
 | :--- | :---
 | [Authorize Endpoint][1] | IdentityServer4 documentation for its support for OIDC and OAuth2 authorization request parameters
+| [Postman Authorization][2] | Documentation for Sending Api Requests with Authorization via Postman.
 
 [1]: http://docs.identityserver.io/en/release/endpoints/authorize.html
 [2]: https://www.getpostman.com/docs/v6/postman/sending_api_requests/authorization
