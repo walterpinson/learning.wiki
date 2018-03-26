@@ -39,7 +39,7 @@ The following table provides guidance on how to copmlete the new access token re
 | Client Secret | empty guid
 | Scope | See **Scopes**, below.
 | State | Leave it empty
-| Client Authentication | Send as Basic Auth header
+| Client Authentication | Must be Send as Basic Auth header
 
 
 ### Scopes
