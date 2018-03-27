@@ -3,7 +3,15 @@
 ## Overview
 The LMS Portal adheres to a microservices architecture in which services are exposed to client applications via REST APIs. These APIs are secured using the industry standard OAuth 2.0 protocol.
 
-In order to manually test the secured APIs, a valid OAuth authorization token must be presented with each API call.  This docucment details this process.
+In order to manually test the secured APIs, a valid OAuth access token must be presented with each API call as Bearer token within an Authorization header.
+
+```curl
+curl GET https://api.shared-dev.pf-labs.net/lms/anyapi \
+    -H "Authorization: Bearer mytoken123"
+    -H "Accept: application/json"
+```
+
+This docucment details this process.
 
 ## IdentityServer4, OpenID Connection & OAuth 2.0
 The LMS IdP is built on top of IdentityServer4.  The IdP strictly adheres to the OIDC and OAuth2 protocols.  A user, via an application, interacts with the IdP in order to obtain various types of tokens.  These tokens can be used to obtain information about the user or access API resources.
@@ -35,7 +43,7 @@ The following table provides guidance on how to copmlete the new access token re
 | Grant Type | Implicit
 | Callback URL | This must be the Postman callback.  https://www.getpostman.com/oauth2/callback
 | Auth URL | See **Authorization Request Parameters**, below.
-| Client ID | postman-test
+| Client ID | postman-test. This is a client configured within the IdP for the sole purpose of supporting Postman.
 | Client Secret | empty guid
 | Scope | See **Scopes**, below.
 | State | Leave it empty
@@ -45,10 +53,14 @@ The following table provides guidance on how to copmlete the new access token re
 ### Scopes
 Scopes will determine which APIs the user can and cannot call.  Each API defines its own scopes and there are mechanisms for associating users with scopes that are beyond the *scope* of this document.
 
-The important this is that the user include all scopes necessary to perform the desired operations in the access token request scope field.
+The important thing is that the user include all scopes necessary to perform the desired operations in the access token request scope field.
+
+Other scopes, such as `openid`, `profile`, and `email` are directly related to `id_token` and obtaining user information.
 
 ### Authorization Request Parameters
 #### Overview
+A user requests authentication and authorization by calling the IdP authorization endpoint.  In the case of the LMS IdP (IdentityServer4) this is `https://{baseUrl}/connect/authorize`.
+
 The Postman, Get New Access Token dialog box does not contain input fields for all of the settings that need to be sent to the LMS IdP.  To get around this shortcoming, additional values have to be set directly on the Auth URL query string.
 
 #### acr_values
