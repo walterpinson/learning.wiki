@@ -4,11 +4,7 @@
 * [User Story Format](user-story-format)
 * [Environment Conventions](Environment-Conventions)
 
-## Current State Analysis
-
-* [Overview](Current-Overview)
-* [Platforms & Languages](Current-Platforms-And-Languages)
-* [Distinct Applications List](Current-Distinct-Applications-List)
+## [Current State Analysis](legacy-toc)
 
 ## Futures
 
