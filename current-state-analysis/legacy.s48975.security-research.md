@@ -3,6 +3,10 @@
 ## Entity Relationship Diagram
 ![Security Db Schema](images/lms.legacy.security.schema.png)
 
+### What's Missing
+- SecurityRole
+- SecurityLevel
+
 ## Entities
 
 | Name | Description
