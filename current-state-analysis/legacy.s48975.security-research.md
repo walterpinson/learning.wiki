@@ -34,6 +34,7 @@ Impersonation Roles do not have a hierarchical relationship with Security Groups
 Customers can create as many security groups as they'd like.  But there are six (6) standard / default security groups that cannot be altered.
 
 Default Security Groups
+
 | Group Name | Description
 | :--- | :---
 | Branch Supervisor | blah
