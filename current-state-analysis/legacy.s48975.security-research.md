@@ -49,4 +49,4 @@
 | 50 | * | reply
 | 51 | * | post
 
-
+Theoretically, the concept of a security level is not difficult to comprehend.  However, as can be seen by looking at the table above, it appears that the LMS Legacy concept of security level contains mixed metaphors.  The items in the list don't all appear to be directly related.
