@@ -18,14 +18,30 @@ It is these capabilities that are the subject of this research.  By the end of t
 
 ## Concepts
 
-### Rights & Levels
+### Person
+### Rights & Levels & Parameters
 1. What is a security access right?
 1. What is a security access level?
 1. What is the logical relationship between rights and levels?
 
 #### Security Access Rights
+A Security Access Right is privilege, directly associated with an LMS feature.  As the universe of Security Access Rights is directly related to LMS features, the set can not be changed by customers and it cannot be changed by Peoplefluent except for the case of a new product release that includes a different feature set.
+
+> Example Right: Training - Certificate
+
+Security Access Rights can be assigned to Security Groups.
+
+Security Access Rights can be assigned to Security Roles.
 
 #### Security Access Levels
+A Security Access Level qualifies a Security Access Right.  A Security Access Level cannot exist and, therefore, has no meaning outside of the scope of a Security Access Right.
+
+When a Security Access Right is associated to a Security Group, the newly associated Security Access Right is assigned the default Security Access Level.  It is then up to the user to change the Security Access Level if so desired.
+
+> Example Level:  Training - Certificate, View
+
+#### (Security Access) Parameters
+
 
 #### Intended Use
 
