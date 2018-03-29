@@ -1,5 +1,14 @@
 # Research:  Legacy Security Implementation
 
+**March 2018**
+### Contributors
+| Name | Email | GitHub
+| :--- | :--- | :---
+| Milan Cihoric | milan.cihoric@peoplefluent.com | @pf-milan-cihoric
+| Eric Davis | eric.davis@peoplefluent.com | @eric-davis
+| Sachin Kumar | sachin.kumar@peoplefluent.com | @skdhatarwal
+| Walter Pinson | walter.pinson@peoplefluent.com | @walterpinson
+
 ## Overview
 Software applications exist so that users can use them.  Users' actions and data visibility must be restricted to just that which is permissible.  This is achieved by (1) placing a security context on the user and (2) challenging that user context whenever access to a resource is attempted.  There is typically some management feature that allows for the creation and modification of such user security contexts.  
 
