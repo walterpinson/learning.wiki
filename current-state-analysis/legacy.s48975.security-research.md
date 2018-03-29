@@ -48,11 +48,9 @@ A Security Access Parameter qualifies a Security Level.  A Security Level Parame
 
 When a Security Access Right / Security Level combination is associated with a Security Group, the user will be given the option to further qualify the Security Level with a Security Level Parameter.
 
-> Example Right:  Reports
->
-> Example Level:  View!
->
-> Example Parameter:  Display Category Tree
+> Example Right:  Reports <br>
+> Example Level:  View! <br>
+> Example Parameter:  Display Category Tree <br>
 > Example Parameter:  Show Ed Reports
 
 ![Parameters](images/lms.legacy.security.rights-level-parameter.png)
