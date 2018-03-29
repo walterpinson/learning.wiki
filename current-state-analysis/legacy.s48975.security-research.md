@@ -41,7 +41,6 @@ Impersonation Roles do not have a hierarchical relationship with Security Groups
 - SecurityRole
 - SecurityLevel
 
-
 | SecurityLevelNo | SystemTranslationNo | LogicalName
 | :--- | :--- | :---
 | 1	| * | associate
@@ -58,3 +57,14 @@ Impersonation Roles do not have a hierarchical relationship with Security Groups
 | 51 | * | post
 
 Theoretically, the concept of a security level is not difficult to comprehend.  However, as can be seen by looking at the table above, it appears that the LMS Legacy concept of security level contains mixed metaphors.  The items in the list don't all appear to be directly related.
+
+## Miscellaneous Terms, Concepts, and Naming Conventions
+- ACP = Access Control Parameter
+- PN = Possibly Null
+
+   - This suffix is used for database column and codebase variable names to denote that a particular value is nullable.
+   - Example: `impersonationPersonNoPN`
+
+- voa_class = ???
+- Person Synchronization = ???
+
