@@ -1,5 +1,10 @@
 # Research:  Legacy Security Implementation
 
+## Overview
+Software applications exist so that users can use them.  Users' actions and data visibility must be restricted to just that which is permissible.  This is achieved by (1) placing a security context on the user and (2) challenging that user context whenever access to a resource is attempted.  There is typically some management feature that allows for the creation and modification of such user security contexts.  
+
+It is these capabilities that are the subject of this research.  By the end of this investigation, the development team should have a thorough understanding of how the Legacy LMS application approaches security (authentication and authorization).
+
 ## Concepts
 
 ### Rights & Levels
@@ -15,9 +20,29 @@
 
 ### Organizational Unit
 
-### Security Role
-
 ### Security Group
+
+### User Visibility
+
+### ~~Security~~ Impersonation Role
+As it turns out, "Security" Roles only have meaning in the context of the User Impersonation / Proxy feature.  In order to reduce confusion, it has been suggested that this security object to referred to as an Impersonation Role.
+
+Impersonation Roles do not have a hierarchical relationship with Security Groups.  These security objects coexist separately.  Even though roles can be associated to groups (need to confirm this).
+
+## Administration
+### Security Groups
+Customers can create as many security groups as they'd like.  But there are six (6) standard / default security groups that cannot be altered.
+
+Default Security Groups
+| Group Name | Description
+| :--- | :---
+| Branch Supervisor | blah
+| Department Supervisor | blah
+| Instructor | blah blah
+| Learner | blah blah blah
+| Learner New | more blah blah
+| Supervisor | less blah blah
+
 
 ## Entities
 
@@ -32,7 +57,6 @@
 ### What's Missing
 - SecurityRole
 - SecurityLevel
-
 
 | SecurityLevelNo | SystemTranslationNo | LogicalName
 | :--- | :--- | :---
@@ -49,4 +73,15 @@
 | 50 | * | reply
 | 51 | * | post
 
+Theoretically, the concept of a security level is not difficult to comprehend.  However, as can be seen by looking at the table above, it appears that the LMS Legacy concept of security level contains mixed metaphors.  The items in the list don't all appear to be directly related.
+
+## Miscellaneous Terms, Concepts, and Naming Conventions
+- ACP = Access Control Parameter
+- PN = Possibly Null
+
+   - This suffix is used for database column and codebase variable names to denote that a particular value is nullable.
+   - Example: `impersonationPersonNoPN`
+
+- voa_class = ???
+- Person Synchronization = ???
 
