@@ -1,5 +1,10 @@
 # Research:  Legacy Security Implementation
 
+## Overview
+Software applications exist so that users can use them.  Users' actions and data visibility must be restricted to just that which is permissible.  This is achieved by (1) placing a security context on the user and (2) challenging that user context whenever access to a resource is attempted.  There is typically some management feature that allows for the creation and modification of such user security contexts.  
+
+It is these capabilities that are the subject of this research.  By the end of this investigation, the development team should have a thorough understanding of how the Legacy LMS application approaches security (authentication and authorization).
+
 ## Concepts
 
 ### Rights & Levels
