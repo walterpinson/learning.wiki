@@ -27,7 +27,7 @@ It is these capabilities that are the subject of this research.  By the end of t
 #### Security Access Rights
 A Security Access Right is privilege, directly associated with an LMS feature.  As the universe of Security Access Rights is directly related to LMS features, the set can not be changed by customers and it cannot be changed by Peoplefluent except for the case of a new product release that includes a different feature set.
 
-> Example Right: Training - Certificate
+> Example Right: Reports
 
 Security Access Rights can be assigned to Security Groups.
 
@@ -38,8 +38,8 @@ A Security Level qualifies a Security Access Right.  A Security Level cannot exi
 
 When a Security Access Right is associated to a Security Group, the newly associated Security Access Right is assigned the default Security Level.  It is then up to the user to change the Security Level if so desired.
 
-> Example Right:  Training - Certificate
-> Example Level:  View
+> Example Right:  Reports
+> Example Level:  View!
 
 ![Levels](images/lms.legacy.security.rights-level.png)
 
@@ -48,9 +48,10 @@ A Security Access Parameter qualifies a Security Level.  A Security Level Parame
 
 When a Security Access Right / Security Level combination is associated with a Security Group, the user will be given the option to further qualify the Security Level with a Security Level Parameter.
 
-> Example Right:  Training - Certificate
-> Example Level:  Edit!
-> Example Parameter:  Allow External ID Modification
+> Example Right:  Reports
+> Example Level:  View!
+> Example Parameter:  Display Category Tree
+> Example Parameter:  Show Ed Reports
 
 ![Parameters](images/lms.legacy.security.rights-level-parameter.png)
 
