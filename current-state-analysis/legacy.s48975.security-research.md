@@ -20,9 +20,12 @@ It is these capabilities that are the subject of this research.  By the end of t
 
 ### Organizational Unit
 
-### Security Role
-
 ### Security Group
+
+### ~~Security~~ Impersonation Role
+As it turns out, "Security" Roles only have meaning in the context of the User Impersonation / Proxy feature.  In order to reduce confusion, it has been suggested that this security object to referred to as an Impersonation Role.
+
+Impersonation Roles do not have a hierarchical relationship with Security Groups.  These security objects coexist separately.  Even though roles can be associated to groups (need to confirm this).
 
 ## Entities
 
