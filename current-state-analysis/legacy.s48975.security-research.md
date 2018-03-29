@@ -9,10 +9,12 @@
 | Sachin Kumar | sachin.kumar@peoplefluent.com | @skdhatarwal
 | Walter Pinson | walter.pinson@peoplefluent.com | @walterpinson
 
-## Overview
-Software applications exist so that users can use them.  Users' actions and data visibility must be restricted to just that which is permissible.  This is achieved by (1) placing a security context on the user and (2) challenging that user context whenever access to a resource is attempted.  There is typically some management feature that allows for the creation and modification of such user security contexts.  
+## Introduction
+Rights management is beyond the scope of the current LMS Portal deliverable.  Therefore, the LMS Portal will be dependent upon the legacy LMS rights management features. Organizationally, the legacy rights management features are something that is not well understood at the degree of technical detail necessary to successfully leverge them in the LMS Portal implementation.  As such, these features are the focus on the research defined in [User Story S48975][1].
 
-It is these capabilities that are the subject of this research.  By the end of this investigation, the development team should have a thorough understanding of how the Legacy LMS application approaches security (authentication and authorization).
+Software applications exist so that users can use them.  Users' actions and data visibility must be restricted to just that which is permissible.  This is achieved by (1) placing a security context on the user and (2) challenging that user's security context whenever access to a resource is attempted.  There is typically some management feature that allows for the creation and modification of such user security contexts.  
+
+It is these capabilities that are the subject of this research.  By the end of this investigation, the development team should have a thorough understanding of how the Legacy LMS application approaches rights management, authorization, and authentication.
 
 ## Concepts
 
@@ -101,3 +103,5 @@ Theoretically, the concept of a security level is not difficult to comprehend.  
 - voa_class = ???
 - Person Synchronization = ???
 
+
+[1]: https://rally1.rallydev.com/#/196260866788/detail/userstory/201648650684?fdp=true
