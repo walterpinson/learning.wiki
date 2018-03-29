@@ -43,6 +43,12 @@ Default Security Groups
 | Learner New | more blah blah
 | Supervisor | less blah blah
 
+#### Rights Association w/ Levels
+![Levels](lms.legacy.security.rights-level.png)
+
+#### Rights Association w/ Levels Plus Parameters
+![Parameters](lms.legacy.security.rights-level-parameter.png)
+
 
 ## Entities
 
