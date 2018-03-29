@@ -34,14 +34,25 @@ Security Access Rights can be assigned to Security Groups.
 Security Access Rights can be assigned to Security Roles.
 
 #### Security Access Levels
-A Security Access Level qualifies a Security Access Right.  A Security Access Level cannot exist and, therefore, has no meaning outside of the scope of a Security Access Right.
+A Security Access Level qualifies a Security Access Right.  A Security Access Level cannot exist and, therefore, has no meaning outside of the context of a Security Access Right.  However, all Security Access Rights have at least one Security Access Level.
 
 When a Security Access Right is associated to a Security Group, the newly associated Security Access Right is assigned the default Security Access Level.  It is then up to the user to change the Security Access Level if so desired.
 
-> Example Level:  Training - Certificate, View
+> Example Right:  Training - Certificate
+> Example Level:  View
 
-#### (Security Access) Parameters
+![Levels](images/lms.legacy.security.rights-level.png)
 
+#### (Security Access Level) Parameters
+A Security Access Parameter qualifies a Security Access Level.  A Security Access Level Parameter cannot exist and, therefore, has no meaning outside the context of a Security Access Level; which, of course, has no meaning outside the context of a Security Access Right.  Not all Security Access Levels have associated Security Access Level Parameters, however.
+
+When a Security Access Right / Security Access Level combination is associated with a Security Group, the user will be given the option to further qualify the Security Access Level with a Security Access Level Parameter.
+
+> Example Right:  Training - Certificate
+> Example Level:  Edit!
+> Example Parameter:  Allow External ID Modification
+
+![Parameters](images/lms.legacy.security.rights-level-parameter.png)
 
 #### Intended Use
 
