@@ -38,7 +38,7 @@ A Security Level qualifies a Security Access Right.  A Security Level cannot exi
 
 When a Security Access Right is associated to a Security Group, the newly associated Security Access Right is assigned the default Security Level.  It is then up to the user to change the Security Level if so desired.
 
-> Example Right:  Reports
+> Example Right:  Reports<br>
 > Example Level:  View!
 
 ![Levels](images/lms.legacy.security.rights-level.png)
@@ -49,7 +49,9 @@ A Security Access Parameter qualifies a Security Level.  A Security Level Parame
 When a Security Access Right / Security Level combination is associated with a Security Group, the user will be given the option to further qualify the Security Level with a Security Level Parameter.
 
 > Example Right:  Reports
+>
 > Example Level:  View!
+>
 > Example Parameter:  Display Category Tree
 > Example Parameter:  Show Ed Reports
 
