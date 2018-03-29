@@ -1,5 +1,24 @@
 # Research:  Legacy Security Implementation
 
+## Concepts
+
+### Rights & Levels
+1. What is a security access right?
+1. What is a security access level?
+1. What is the logical relationship between rights and levels?
+
+#### Security Access Rights
+
+#### Security Access Levels
+
+#### Intended Use
+
+### Organizational Unit
+
+### Security Role
+
+### Security Group
+
 ## Entities
 
 | Name | Description
@@ -31,21 +50,3 @@
 | 51 | * | post
 
 
-## Concepts
-
-### Rights & Levels
-1. What is a security access right?
-1. What is a security access level?
-1. What is the logical relationship between rights and levels?
-
-#### Security Access Rights
-
-#### Security Access Levels
-
-#### Intended Use
-
-### Organizational Unit
-
-### Security Role
-
-### Security Group
