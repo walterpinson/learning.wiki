@@ -45,10 +45,10 @@ Default Security Groups
 | Supervisor | less blah blah
 
 #### Rights Association w/ Levels
-![Levels](lms.legacy.security.rights-level.png)
+![Levels](images/lms.legacy.security.rights-level.png)
 
 #### Rights Association w/ Levels Plus Parameters
-![Parameters](lms.legacy.security.rights-level-parameter.png)
+![Parameters](images/lms.legacy.security.rights-level-parameter.png)
 
 
 ## Entities
