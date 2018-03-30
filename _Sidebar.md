@@ -14,9 +14,4 @@
 * [Logical Architecture](Futures-Logical-Architecture)
 * [Onion Cheat Sheet](futures-onion-architecture)
 
-
-### Compliance Management
-* [Fact Sheet: Compliance Management](futures-compliance-facts)
-* [Requirements: Compliance Management](futures-compliance-requirements)
-
 ## [Technology](technology-toc)
