@@ -6,7 +6,7 @@
 
 ## [Current State Analysis](legacy-toc)
 
-## Futures
+## [Futures](futures-toc)
 
 * [Overview](Futures-Overview)
 * [Naming Conventions](Futures-Naming-Conventions)
