@@ -130,7 +130,7 @@ SecurityGroup_SecurityParameter has all columns as SecurityGroup_SecurityLevel, 
 ## Code Research
 
 ### Determining if menu action is available
-![GetMainMenu](../images/lms.legacy.security.getmainmenu.png)
+![GetMainMenu](images/lms.legacy.security.getmainmenu.png)
 
 When determining if menu item (action) is available this is the usual flow  
 [MVCMenuItem.IsAvailable](#isavailable)  
