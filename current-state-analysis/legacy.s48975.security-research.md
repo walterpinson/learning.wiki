@@ -66,7 +66,7 @@ When a Security Access Right / Security Level combination is associated with a S
 ### ~~Security~~ Impersonation Role
 As it turns out, "Security" Roles only have meaning in the context of the User Impersonation / Proxy feature.  In order to reduce confusion, it has been suggested that this security object to referred to as an Impersonation Role.
 
-Impersonation Roles do not have a hierarchical relationship with Security Groups.  These security objects coexist separately.  Even though roles can be associated to groups (need to confirm this).
+Impersonation role can be defined having subset of access rights. During a selective impersonation session Impersonater's access rights get qualified from security group and impersonation role combined. in simple terms imperonation role works on top of impersonater's security group.
 
 ## Administration
 ### Security Groups
@@ -80,7 +80,7 @@ Default Security Groups
 | Department Supervisor | blah
 | Instructor | blah blah
 | Learner | blah blah blah
-| Learner New | more blah blah
+| Learner New | Built-in group. All unauthenticated users are automatically considered members of this group.
 | Supervisor | less blah blah
 
 #### Rights Association w/ Levels
@@ -107,9 +107,7 @@ Default Security Groups
 ## Entity Relationship Diagram
 ![Security Db Schema](images/lms.legacy.security.schema.png)
 
-### What's Missing
-- SecurityRole
-- SecurityLevel
+
 
 | SecurityLevelNo | SystemTranslationNo | LogicalName
 | :--- | :--- | :---
@@ -127,6 +125,37 @@ Default Security Groups
 | 51 | * | post
 
 Theoretically, the concept of a security level is not difficult to comprehend.  However, as can be seen by looking at the table above, it appears that the LMS Legacy concept of security level contains mixed metaphors.  The items in the list don't all appear to be directly related.
+
+### Default Object Rights
+
+Default Object Rights are the rights that a user or group of users can have for an object or object group in the Learning application.
+These can be accessed in Administration -> Security -> Default Object Rights 
+![Default Object Rights](images/lms.legacy.default.object.rights.png)
+
+These are different from Security Group access rights as those involve pages/input controls or section of a page. The object groups (enitites) are as follows
+- Resources
+- Roles
+- Courses 
+- Questions
+- Certifications
+- Reports
+- Competencies
+- Schedules
+
+All these entities implement IHasEdObjectWithObjectAccess interface which gives them ability to query object rights (permissions) during page load. For default object rights the access levels are view (read), modify (write) or complete access (delete).
+
+#### Entity Relationship Diagram for Default Object Righs
+![Security Db Schema](images/lms.legacy.default.object.rights.schema.png)
+
+Following tables holds the data behind Default Object Rights
+
+Ed_OBJECT_ACCESS : this table holds direct access data with ObjectId, UserId and access level.
+
+ED_CLASS_ACCESS_DEFAULT:  this holds configuration (general/personal) access data. When OwnerId column has UserId value that is personal access data otherwise it is general access data.
+
+The Entities (courses, schedules, certifications, competencies etc) while preparing list page queries joins the V_ED_OBJECT_ACCESS view to determine the access level for list items.
+
+There is ObjectAccessPerPersonCache property in MainCacheManager that maintains permissions to all Ed_Objects. ObjectAccessPermission method (in MainCacheManager) is used to get all permissions when working with Ed_Objects. Also every Ed_Object has a Permission property (defined in Base) that uses ObjectAccessPermission method to get the right access level for the current user. 
 
 ## Miscellaneous Terms, Concepts, and Naming Conventions
 - ACP = Access Control Parameter
