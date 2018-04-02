@@ -80,7 +80,7 @@ Default Security Groups
 | Department Supervisor | blah
 | Instructor | blah blah
 | Learner | blah blah blah
-| Learner New | more blah blah
+| Learner New | Built-in group. All unauthenticated users are automatically considered a member of this group.
 | Supervisor | less blah blah
 
 #### Rights Association w/ Levels
