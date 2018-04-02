@@ -32,6 +32,8 @@ SELECT * FROM dbo.SecurityGroup sg WHERE sg.IsDeletable = 0
 "Unknown"  
 ```
 
+"Everybody" group is asociated to all users (it seems that it is usually labeled as learner) and 
+
 To become functional, group must be populated with [access rights](#access-rights) and assigned to [users](#users) and/or [~~security roles~~](#security-roles) (seems like roles are assigned to groups).
 
 Access rights are associated to security groups in 
@@ -77,7 +79,7 @@ SELECT * FROM dbo.SecurityLevel sl
 ```
 Items in this list are not customizable.
 
-Not all security levels are applicable to all access rights, and valid combinations are here
+Not all security levels are applicable to all access rights, e.g.  and valid combinations are here
 ```SQL
 SELECT * FROM dbo.SecurityAccessRight_SecurityLevel sarsl
 ```
@@ -103,6 +105,20 @@ Parameters are associated to security groups and are specific for security acces
 SELECT * FROM dbo.SecurityGroup_SecurityParameter sgsp
 ```
 
+In code these are accessed through.
+```CSharp
+public interface IIdentity {
+    bool IsAccessGrantedForAcps(string commaDelimitedACPs, bool useImpersonatorPersonSecurity = false);
+    bool IsAccessGrantedForAcps(IEnumerable<string> acps, bool useImpersonatorPersonSecurity = false);
+}
+```
+These methods are used in multiple projects and classes like  
+*\Source\NET\BusinessTier\Domain\ed.Domain.OA\Partial\LearningActivity\LearningActivity.cs*  
+*\Source\NET\PresentationTier\Web\ed.Web.MsMVC\Models\TrainingCatalog\TrainingCatalogStub.cs*  
+*\Source\NET\BusinessTier\Domain\ed.Domain.OA\Cache\MVCMenu.cs*  
+and in combination with configuration, entity statate code determines if certain actions/ui elements are available for user to see on particular entity.
+
+
 **Questions:**  
 SecurityGroup_SecurityParameter has all columns as SecurityGroup_SecurityLevel, is there other way to tie these together?
 
@@ -111,3 +127,173 @@ SecurityGroup_SecurityParameter has all columns as SecurityGroup_SecurityLevel, 
 
 ## Users
 
+## Code Research
+
+### Determining if menu action is available
+![GetMainMenu](../images/lms.legacy.security.getmainmenu.png)
+
+When determining if menu item (action) is available this is the usual flow  
+[MVCMenuItem.IsAvailable](#isavailable)  
+[BaseIdentity.IsAccessGrantedForAcps](#isaccessgrantedforacps)  
+[CacheUtil.IsPersonGrantedAccess](#CacheUtil.IsPersonGrantedAccess)  
+[Cache.IsPersonGrantedAccess](#Cache.IsPersonGrantedAccess)  
+[BasePersonCache.IsGrantedAccess](#BasePersonCache.IsGrantedAccess)  
+[Group.IsGrantedAccess](#Group.IsGrantedAccess)
+
+#### IsAvailable
+```CSharp
+public bool IsAvailable(Model.Interfaces.ICacheManager cacheManager,
+                        bool editLevel)
+{
+    if (editLevel && !cacheManager.CurrentIdentity.IsAccessGrantedForAcps(ACPsForEdit, 
+                                                                        useImpersonatorPersonSecurity: UseImpersonatorPersonSecurity))
+    {
+        return false;
+    }
+    if (!cacheManager.CurrentIdentity.IsAccessGrantedForAcps(ACPsForView, 
+                                                            useImpersonatorPersonSecurity: UseImpersonatorPersonSecurity))
+    {
+        return false;
+    }
+    if (HideWhenInProxySession && cacheManager.CurrentIdentity.IsInProxySession)
+    {
+        return false;
+    }
+    if (RequiresEcommerce && !ed.Config.Settings.edConfiguration.eCommerceEnabled)
+    {
+        return false;
+    }
+    if (RequiresRole && !cacheManager.CurrentIdentity.HasRole)
+    {
+        return false;
+    }
+    if (RequiresSkillSoft && !ed.Config.Settings.edConfiguration.SkillSoft.IsImportationActive)
+    {
+        return false;
+    }
+    if (AvailableForSystemUser && !cacheManager.CurrentIdentity.IsSystemUser)
+    {
+        return false;
+    }
+    if (LogicalNameEnum == ed.Interfaces.Enumeration.MVCMenu.Manager_SupervisorDashboard)
+    {
+        if (cacheManager.EdConfiguration.AllowNewMyTeamForSupportedBrowsers)
+        {
+            return !IsSupportedBrowser();
+        }
+        return true;
+    }
+    if (LogicalNameEnum == ed.Interfaces.Enumeration.MVCMenu.Portal_SupervisorDashboard_Main)
+    {
+        if (cacheManager.EdConfiguration.AllowNewMyTeamForSupportedBrowsers)
+        {
+            return IsSupportedBrowser();
+        }
+        return false;
+    }
+    if (LogicalNameEnum == ed.Interfaces.Enumeration.MVCMenu.Portal_Home_ProxySetup)
+    {
+        return !cacheManager.CurrentIdentity.IsSystemUser
+                && IsSupportedBrowser();
+    }
+    return true;
+}
+```
+
+#### IsAccessGrantedForAcps
+```CSharp
+public virtual bool IsAccessGrantedForAcps(IEnumerable<string> acps,
+                                            bool useImpersonatorPersonSecurity = false)
+{
+    if (acps.Any() == false)
+    {
+        return true;
+    }
+
+    if (useImpersonatorPersonSecurity && IsInProxySession)
+    {
+        // here we want to know if the 'original' user (the one that started the proxy session)
+        // has the specified ACP
+        return ed.Security.CacheUtil.IsPersonGrantedAccess(ImpersonatorPersonNoPN.Value, null, acps);
+    }
+    return ed.Security.CacheUtil.IsPersonGrantedAccess(PersonNo, ImpersonatorPersonNoPN, acps);
+}
+```
+
+#### CacheUtil.IsPersonGrantedAccess
+```CSharp
+public static bool IsPersonGrantedAccess(int personNo,
+                                        int? impersonatorPersonNoPN, 
+                                        IEnumerable<string> logicalNames)
+{
+    if (personNo == ed.Config.DefaultValues.SystemUserId)
+    {
+        return true;
+    }
+    return ed.Security.Cache.IsPersonGrantedAccess(personNo, impersonatorPersonNoPN, logicalNames);
+}
+```
+
+#### Cache.IsPersonGrantedAccess
+```CSharp
+public static bool IsPersonGrantedAccess(int personNo, 
+                                        int? impersonatorPersonNoPN,
+                                        IEnumerable<string> logicalNames)
+{
+    ed.Security.Interfaces.IPersonCache personCache = GetPersonCache(personNo, impersonatorPersonNoPN);
+    return personCache != null && personCache.IsGrantedAccess(logicalNames);
+}
+```
+
+#### BasePersonCache.IsGrantedAccess
+```CSharp
+public bool IsGrantedAccess(IEnumerable<string> logicalNames)
+{
+    foreach (var logicalName in logicalNames)
+    {
+        string lowerCaseLogicalName = logicalName.ToLower();
+        bool result = IsGrantedAccess(lowerCaseLogicalName);
+        if (result)
+        {
+            return result;
+        }
+    }
+    return false;
+}
+
+public bool IsGrantedAccess(string lowerCaseLogicalName)
+{
+    foreach (var group in Groups)
+    {
+        var outcome = group.IsGrantedAccess(lowerCaseLogicalName);
+        if (outcome.Result
+            && ValidateSecurityAccessRight(outcome.SecurityAccessRightNoPN.Value))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+```
+
+#### Group.IsGrantedAccess
+```CSharp
+internal GrantedAccessOutcome IsGrantedAccess(string lowerCaseLogicalName)
+{
+    ed.Utilities.edDebug.Assert(lowerCaseLogicalName == lowerCaseLogicalName.ToLower());
+
+    AccessRight role;
+    if (AccessRightLogicalNames.TryGetValue(lowerCaseLogicalName, out role))
+    {
+        return GrantedAccessOutcome.CreateSuccessfulGrantedAccessOutcome(role.SecurityAccessRightNo);
+    }
+
+    Parameter parameter;
+    if (ParameterLogicalNames.TryGetValue(lowerCaseLogicalName, out parameter))
+    {
+        return GrantedAccessOutcome.CreateSuccessfulGrantedAccessOutcome(parameter.SecurityAccessRightNo);
+    }
+
+    return GrantedAccessOutcome.CreateFailedGrantedAccessOutcome();
+}
+```
