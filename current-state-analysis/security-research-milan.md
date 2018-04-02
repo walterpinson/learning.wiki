@@ -130,7 +130,6 @@ SecurityGroup_SecurityParameter has all columns as SecurityGroup_SecurityLevel, 
 
 ### Determining if action is available
 Visibility of actions/links on pages are mostly determinied through usage of `IIdentity.IsAccessGrantedForAcps` method in combination with other configuration options.
-[Usages accros the app](security-research-milan-codeusage.html)  
 This method has two implementations:
 - [`BaseIdentity.IsAccessGrantedForAcps`](#isaccessgrantedforacps)
 - `SystemUserIdentity.IsAccessGrantedForAcps` which always returns `true`
