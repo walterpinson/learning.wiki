@@ -135,10 +135,10 @@ SecurityGroup_SecurityParameter has all columns as SecurityGroup_SecurityLevel, 
 When determining if menu item (action) is available this is the usual flow  
 [MVCMenuItem.IsAvailable](#isavailable)  
 [BaseIdentity.IsAccessGrantedForAcps](#isaccessgrantedforacps)  
-[CacheUtil.IsPersonGrantedAccess](#CacheUtilIsPersonGrantedAccess)  
-[Cache.IsPersonGrantedAccess](#CacheIsPersonGrantedAccess)  
-[BasePersonCache.IsGrantedAccess](#BasePersonCacheIsGrantedAccess)  
-[Group.IsGrantedAccess](#GroupIsGrantedAccess)
+[CacheUtil.IsPersonGrantedAccess](#cacheutilispersongrantedaccess)  
+[Cache.IsPersonGrantedAccess](#cacheispersongrantedaccess)  
+[BasePersonCache.IsGrantedAccess](#basepersoncacheisgrantedaccess)  
+[Group.IsGrantedAccess](#groupisgrantedaccess)
 
 #### IsAvailable
 ```CSharp
