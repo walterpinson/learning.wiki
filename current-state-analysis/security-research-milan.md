@@ -123,8 +123,10 @@ and in combination with configuration, entity statate code determines if certain
 SecurityGroup_SecurityParameter has all columns as SecurityGroup_SecurityLevel, is there other way to tie these together?
 
 ## Security Roles
+Used for proxy functionality.
 
 ## Users
+
 
 ## Code Research
 
@@ -663,3 +665,229 @@ public bool IsAvailable(Model.Interfaces.ICacheManager cacheManager,
     return true;
 }
 ```
+
+### Page elements visibility logic
+#### Top Menu Actions
+
+<table>
+<thead><tr>
+<th>Action</th>
+<th>Condition</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Proxy</td>
+<td>Already in proxy session or 
+
+```csharp
+IIDentity.IsAccessGrantedForAcps("portal_login_proxies_view")
+```
+
+</td>
+</tr>
+<tr>
+<td>My Account</td>
+<td>
+
+```CSharp
+IIDentity.IsAccessGrantedForAcps("portal_my_profile_edit")
+```
+
+</td>
+</tr>
+<tr>
+<td>Help</td>
+<td>
+
+```CSharp
+IIDentity.IsAccessGrantedForAcps("portal_help_view")
+```
+
+</td>
+</tr>
+</tbody>
+</table>
+
+#### Schedule List
+<table>
+<thead><tr>
+<th>Action</th>
+<th>Condition</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Add to my training plan</td>
+<td>
+Training plan does not exists and
+
+```CSharp
+IIDentity.IsDefaultUser &&
+IIDentity.IsAccessGrantedForAcps("portal_training_catalog_register_training_plan")
+```
+
+</td>
+</tr>
+<tr>
+<td>Edit my training plan</td>
+<td>
+Training plan does exists and
+
+```CSharp
+IIDentity.IsDefaultUser &&
+IIDentity.IsAccessGrantedForAcps("portal_training_catalog_register_training_plan")
+```
+
+</td>
+</tr>
+<tr>
+<td>Register to waiting list</td>
+<td>
+Waiting is enabled for schedule and current user is not in waiting list and
+
+```CSharp
+IIDentity.IsAccessGrantedForAcps("portal_training_catalog_register_training_waitinglist")
+```
+
+</td>
+</tr>
+<tr>
+<td>Unregister from waiting list</td>
+<td>
+Waiting is enabled for schedule and current user is in waiting list and
+
+```CSharp
+IIDentity.IsAccessGrantedForAcps("portal_training_catalog_register_training_waitinglist")
+```
+
+</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+#### My Training
+<table>
+<thead><tr>
+<th>Action</th>
+<th>Condition</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Show Trainings Pending Approvals</td>
+<td>
+There are trainnings that are pending approval and
+
+```CSharp
+IIDentity.IsAccessGrantedForAcps("portal_my_training_view_show_waiting_for_approval")
+```
+
+</td>
+</tr>
+
+<tr>
+<td>Add training button</td>
+<td>
+
+**To show button that opens popup**
+
+```CSharp
+IIDentity.IsAccessGrantedForAcps("portal_training_catalog_view")
+```
+
+
+
+**Popup option to add from catalog** 
+
+```CSharp
+IIDentity.IsAccessGrantedForAcps("portal_training_catalog_view")
+```
+
+**Popup option to do training request**
+
+```CSharp
+IIDentity.IsAccessGrantedForAcps("portal_training_catalog_training_request")
+```
+
+</td>
+</tr>
+
+<tr>
+<td>Show past trainings (history)</td>
+<td>
+There are past trainings and
+
+```CSharp
+IIDentity.IsAccessGrantedForAcps("portal_my_training_view_show_my_history")
+```
+
+</td>
+</tr>
+
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+#### My Training - Training Details - Training Feedback
+<table>
+<thead><tr>
+<th>Action</th>
+<th>Condition</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Rate training form</td>
+<td>
+Rating is enabled for learning activity and
+
+```CSharp
+IIDentity.IsAccessGrantedForAcps("portal_my_training_view_rating")
+```
+
+</td>
+</tr>
+<tr>
+<td>Survey form</td>
+<td>
+Survey is enabled for registration and
+
+```CSharp
+IIDentity.IsAccessGrantedForAcps("portal_my_training_view_surveys")
+```
+
+</td>
+</tr>
+
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+### User visibility
+
+It is part of logic to get user pending approval.  
+This method is begining of pending apporval data and beind it we have inline sql script genaration
+```CSharp
+public static SupervisorDashboardPieChartDataset GetPersonsWaitingForApprovalDatasetForSpecificExpectedApprover(
+                                                                                            ed.Model.Interfaces.ICacheManager cacheManager,
+                                                                                            int expectedApproverPersonNo,
+                                                                                            int? intervalValue1,
+                                                                                            int? intervalValue2, bool showLowerLevels)
+{
+    return GetPersonsWaitingForApprovalDataset(cacheManager,
+                                                expectedApproverPersonNo,
+                                                intervalValue1,
+                                                intervalValue2,
+                                                showLowerLevels);
+}
+```
+
+**Questions:**
+Why branch/department supervisor does not see trainings pending approval?
