@@ -245,9 +245,6 @@ internal GrantedAccessOutcome IsGrantedAccess(string lowerCaseLogicalName)
 
 ##### Usages
 ```CSharp
-Search Target
-  IIdentity.IsAccessGrantedForAcps(string commaDelimitedACPs, bool useImpersonatorPersonSecurity):bool
-Displaying 171 of 206 found usages in solution
   <PresentationTier>\<Web>\<EdNet>\Areas\m\Views\Home\Index.cshtml
     (48,51) @if (CacheManager.CurrentIdentity.IsAccessGrantedForAcps("portal_my_training_view"))
   <PresentationTier>\<Web>\<EdNet>\Areas\m\Views\Trainings\Index.cshtml
