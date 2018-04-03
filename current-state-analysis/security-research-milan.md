@@ -718,7 +718,7 @@ IIDentity.IsAccessGrantedForAcps("portal_help_view")
 <tr>
 <td>Add to my training plan</td>
 <td>
-Training plan does not exists and
+Training plan does not exist and
 
 ```CSharp
 IIDentity.IsDefaultUser &&
@@ -730,7 +730,7 @@ IIDentity.IsAccessGrantedForAcps("portal_training_catalog_register_training_plan
 <tr>
 <td>Edit my training plan</td>
 <td>
-Training plan does exists and
+Training plan exists and
 
 ```CSharp
 IIDentity.IsDefaultUser &&
