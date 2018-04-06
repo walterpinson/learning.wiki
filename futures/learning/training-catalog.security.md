@@ -43,6 +43,11 @@
 - [Javascript does not have any support for 64-bit integers][2].  There is no UInt64, although it is in [draft][1].
 
 ## Design Proposal
+Technically speaking, everything is dependent upon rights (legacy) or Permissions.  We don't necessarily need to know to which Security Groups a user belongs.  The whole point of Security Groups is to, indirectly, grant permissions to users.  Given this, there are two approaches that we can take when it comes to data management.
+
+1. We can pull SecurityGroup, SecurityAccessRight, SecurityLevel, SecurityParameter data from the legacy database into the LMS Portal database and then perform the mappings and build up the Permissions from that.
+1. We can ignore the legacy SecurityGroup data and calculate the user's SecurityAccessRights during the ETL process by iterating through all of the user's security groups.
+
 ### Rights - Data
 | Access Right | Access Level | Parameter | BitMask 
 | :--- | :--- | :--- | :--- 
@@ -78,6 +83,24 @@ Create multiple security matrices: Security Group, Security Roles, Users.
 | Right | Level | Parameter | AuthZ Scope | AuthZ Privilege
 | :--- | :--- | :--- | :--- | :---
 | portal_trainig_catalog | view | - | PortalTrainingCatalog | View
+| portal_trainig_catalog | register | portal_training_catalog_register_schedule_waitinglist | PortalTrainingCatalog | register_schedule_waitinglist
+| portal_trainig_catalog | register | portal_training_catalog_register_training_plan | PortalTrainingCatalog | register_training_plan
+| portal_trainig_catalog | register | portal_training_catalog_register_training_waitinglist | PortalTrainingCatalog | register_training_waitinglist
+| portal_trainig_catalog | view | portal_training_catalog_menu_categories | PortalTrainingCatalog | view_categories
+| portal_trainig_catalog | view | portal_training_catalog_menu_suggested_training | PortalTrainingCatalog | view_suggested_training
+| portal_trainig_catalog | view | portal_training_catalog_menu_most_popular | PortalTrainingCatalog | view_most_popular
+| portal_trainig_catalog | view | portal_training_catalog_menu_new_training | PortalTrainingCatalog | view_new_training
+| portal_trainig_catalog | view | portal_training_catalog_menu_programs | PortalTrainingCatalog | view_programs
+| portal_trainig_catalog | view | portal_training_catalog_menu_classroom | PortalTrainingCatalog | view_classroom
+| portal_trainig_catalog | view | portal_training_catalog_menu_online | PortalTrainingCatalog | view_online
+| portal_trainig_catalog | view | portal_training_catalog_menu_in_waiting_list | PortalTrainingCatalog | view_in_waiting_list
+| portal_trainig_catalog | view | portal_training_catalog_menu_waiting_for_approval | PortalTrainingCatalog | view_waiting_for_approval
+| portal_trainig_catalog | view | portal_training_catalog_menu_registered | PortalTrainingCatalog | view_registered
+| portal_trainig_catalog | view | portal_training_catalog_menu_self_enrollment | PortalTrainingCatalog | view_self_enrollment
+| portal_trainig_catalog | view | portal_training_catalog_menu_training_coordinator_enrollment | PortalTrainingCatalog |view_training_coordinator_enrollment
+| portal_trainig_catalog | view | portal_training_catalog_menu_virtual_classroom | PortalTrainingCatalog | view_virtual_classroom
+| portal_trainig_catalog | view | portal_training_catalog_training_request | PortalTrainingCatalog | training_request
+| portal_trainig_catalog | view | portal_training_catalog_menu_language | PortalTrainingCatalog | view_language
 
 
 ### API Scope Management
