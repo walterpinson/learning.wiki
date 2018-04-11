@@ -3,5 +3,7 @@
 * [Overview](Current-Overview)
 * [Platforms & Languages](Current-Platforms-And-Languages)
 * [Distinct Applications List](Current-Distinct-Applications-List)
-* [Legacy Security Implementation](legacy.s48975.security-research)
-  * [Milan](security-research-milan)
+* Legacy Security
+  * [Legacy Security Implementation Notes](legacy.s48975.security-research)
+  * [Legacy Security Implementation Notes - Milan](security-research-milan)
+  * [Legacy Security Utilization](legacy.s48988.security-utilization)
