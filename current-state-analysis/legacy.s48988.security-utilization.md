@@ -29,5 +29,10 @@ This document is a deliverable assocated with the user story, [S48988][1] LMS Se
 
 This work builds upon and extends the work done in user story, [S48975 Research 1](legacy.s48975.security-research) and [S48975 Research 2](security-research-milan).
 
+## Findings
+## Data Collection
+## Appendices
+### Appendix 1: Resources
+
 
 [1]: https://rally1.rallydev.com/#/196260866788u/detail/userstory/201703541668?fdp=true
