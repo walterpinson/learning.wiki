@@ -7,3 +7,4 @@
   * [Legacy Security Implementation Notes](legacy.s48975.security-research)
   * [Legacy Security Implementation Notes - Milan](security-research-milan)
   * [Legacy Security Utilization](legacy.s48988.security-utilization)
+  * [Legacy Security Utilization - Milan](security-utilization-milan)
