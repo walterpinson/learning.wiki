@@ -17,7 +17,7 @@
         1. [Description](#number-of-rights-per-group-description)
         1. [Query](#number-of-rights-per-group-query)
         1. Results
-    1. [Number of rights per group](#number-of-groups-customer-vs-system)
+    1. [Number of groups customer vs system](#number-of-groups-customer-vs-system)
         1. [Description](#number-of-groups-customer-vs-system-description)
         1. [Query](#number-of-groups-customer-vs-system-query)
         1. Results
