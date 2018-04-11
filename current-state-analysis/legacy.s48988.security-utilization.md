@@ -31,6 +31,32 @@ This work builds upon and extends the work done in user story, [S48975 Research 
 
 ## Findings
 ## Data Collection
+### Question: How many parameters are assigned to SecurityAccessRights?
+The vast majority of the Security Access Rights have but a single associated Security Parameter.  A small number of them have more than one; with 15 being the maximum number of Security Parameters for any one Security Access Right.
+
+#### Query
+```sql
+SELECT SecurityAccessRightNo, SecurityLevelNo, count(SecurityParameterNo) AS 'Count'
+FROM [ed_wm].[dbo].[SecurityParameter]
+GROUP BY SecurityAccessRightNo, SecurityLevelNo
+ORDER BY 'Count' DESC
+```
+
+#### Results
+| SecurityAccessRight | SecurityLevel | Parameter<br>Count | Repeating<br>Row
+| :---: | :---: | :---: | :---:
+| - | - | 15 | -
+| - | - | 7 | -
+| - | - | 6 | 2
+| - | - | 5 | 2
+| - | - | 4 | 2
+| - | - | 3 | -
+| - | - | 2 | 4
+| - | - | 1 | 35
+
+#### Conclusion
+
+
 ## Appendices
 ### Appendix 1: Resources
 
