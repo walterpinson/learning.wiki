@@ -155,7 +155,7 @@ The vast majority of the Security Access Rights have but a single associated Sec
 
 ```sql
 SELECT SecurityAccessRightNo, SecurityLevelNo, count(SecurityParameterNo) AS 'Count'
-FROM [ed_wm].[dbo].[SecurityParameter]
+FROM [dbo].[SecurityParameter]
 GROUP BY SecurityAccessRightNo, SecurityLevelNo
 ORDER BY 'Count' DESC
 ```
