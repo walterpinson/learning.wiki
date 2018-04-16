@@ -25,6 +25,10 @@
         1. [Description](#distribution-of-access-rights-over-the-security-groups-description)
         1. [Query](#distribution-of-access-rights-over-the-security-groups-query)
         1. Results
+    1. [Usage of training catalog menu items](#usage-of-training-catalog-menu-items)
+        1. [Description](#usage-of-training-catalog-menu-items-description)
+        1. [Query](#usage-of-training-catalog-menu-items-query)
+        1. Results
 1. Appendices
     1. Appendix 1: Resources
 
@@ -42,6 +46,8 @@ In context of previous discovery it seems that customers might have need to tigh
 It seems that administration related access rights are used in small number of groups as opposed to portal and trainig rights that are more distributed acrross groups. It is notable that many of the access rights are not associated to any of the system groups.
 [Check data](#distribution-of-access-rights-over-the-security-groups)
 
+It seems that clients are hiding some menu items for certain security groups and show it for others. Not sure what is the security/business reason for this.
+[Check data](#usage-of-training-catalog-menu-items)
 ## Data Collection
 
 ### Number of rights per group
@@ -103,6 +109,16 @@ LEFT JOIN dbo.SecurityParameter sp ON sgsp.SecurityParameterNo = sp.SecurityPara
 GROUP BY sar.LogicalName + ' -- ' + isnull(sl.LogicalName,'') + ' -- ' + isnull(sp.LogicalName,'')
 -- HAVING COUNT(CASE sg.IsDeletable WHEN 0 THEN 1 ELSE null END) = 0
 ORDER BY "AccRight - AccLevel - Parameter"
+```
+
+#### Usage of training catalog menu items
+#### <a id='usage-of-training-catalog-menu-items-description' aria-hidden='true'>Description</a>
+Getting the number of times that menu items are used accross groups. If all items are repeated same number of times it would mean that customers do not limit filtering capabilities  for their users. 
+#### <a id='usage-of-training-catalog-menu-items-query' aria-hidden='true'>Query</a>
+```SQL
+SELECT sp.LogicalName, count(sgsp.SecurityParameterNo) FROM dbo.SecurityParameter sp 
+LEFT JOIN dbo.SecurityGroup_SecurityParameter sgsp ON sgsp.SecurityParameterNo = sp.SecurityParameterNo WHERE sp.LogicalName LIKE '%menu%'
+GROUP BY sp.LogicalName
 ```
 ## Appendices
 ### Appendix 1: Resources
