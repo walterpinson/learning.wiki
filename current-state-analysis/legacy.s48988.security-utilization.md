@@ -19,19 +19,15 @@
     1. [Number of rights per group](#number-of-rights-per-group)
         1. [Description](#number-of-rights-per-group-description)
         1. [Query](#number-of-rights-per-group-query)
-        1. Results
     1. [Number of groups customer vs system](#number-of-groups-customer-vs-system)
         1. [Description](#number-of-groups-customer-vs-system-description)
         1. [Query](#number-of-groups-customer-vs-system-query)
-        1. Results
     1. [Distribution of access rights over the security groups](#distribution-of-access-rights-over-the-security-groups)
         1. [Description](#distribution-of-access-rights-over-the-security-groups-description)
         1. [Query](#distribution-of-access-rights-over-the-security-groups-query)
-        1. Results
     1. [Usage of training catalog menu items](#usage-of-training-catalog-menu-items)
         1. [Description](#usage-of-training-catalog-menu-items-description)
         1. [Query](#usage-of-training-catalog-menu-items-query)
-        1. Results
     1.  [Number of users per security group](#number-of-users-per-security-group)
         1.  [Description](#number-of-users-per-group-description)
         1.  [Query](#number-of-users-per-group-query)
