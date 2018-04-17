@@ -43,7 +43,8 @@
         1.  [Query](#security-levels-not-being-used-in-security-groups-query)
         1.  [Results](#security-levels-not-being-used-in-security-groups-results)
 1.  Appendices
-    1.  Appendix 1: Resources
+    1.  [Appendix 1: Query Results](#appendix-1)
+    2.  [Appendix 2: Resources](#appendix-2)
 
 ## Introduction
 
@@ -278,6 +279,10 @@ Getting security levels and which are not being used any securit group
 
 ## Appendices
 
-### Appendix 1: Resources
+### <a id='appendix-1' aria-hidden='true'>Appendix 1: Query Results</a>
+* [Standard Bank](lms-docs/current-state-analysis/legacy-security-utilization-data/StandardBank.xlsx)
+* [Intermountain Health](lms-docs/current-state-analysis/legacy-security-utilization-data/IntermountainHealth.xlsx)
+* [Waste Management](lms-docs/current-state-analysis/legacy-security-utilization-data/WasteManagement.xlsx)
 
-[1]: https://rally1.rallydev.com/#/196260866788u/detail/userstory/201703541668?fdp=true
+### <a id='appendix-2' aria-hidden='true'>Appendix 2: Resources</a>
+* [S48988 - DEV: LMS Security - Research and Document how Customers are using Security (rights)](https://rally1.rallydev.com/#/196260866788u/detail/userstory/201703541668?fdp=true)
