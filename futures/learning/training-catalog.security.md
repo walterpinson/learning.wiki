@@ -62,9 +62,10 @@ public class AccessControlEntry
 
 ```
 
-If a Security Group is associated with a particular claim, the particular group flag at `AccessControlDictionary[ClaimId]` will be set to true.
+If a Security Group is associated with a particular claim, the particular group flag at location will be set to true.
 
 ```c#
+AccessControlEntry = AccessControlDictionary[ClaimId];
 AccessControlEntry.Groups[groupId] = true;
 ```
 
