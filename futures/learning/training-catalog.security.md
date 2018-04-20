@@ -42,22 +42,40 @@ The table below demonstrates this mapping.
 
 
 ### Claims Matrices
-The 
-Create multiple security matrices: Security Group, Security Roles.
+At any given moment, each customer will be in a valid state as it relates to its security configuration. This design proposes that this state is represented in memory, for each customer, as security matrices: one for Security Groups and one for Security Roles.
 
-### Security Groups
-| Right1 | G1 | G2 | G3 | ...
+The matrices are actually maps / dictionaries that provide key access to AccessControlEntrys. There is one AccessControlEntry per Claim.
+
+```c#
+public IDictionary<Guid, AccessControlEntry> AccessControlDictionary { get; set; }
+```
+
+The AccessControlEntry in turn contains dictionaries that provide key access to Groups and Roles that are associated with the AccessControlEntry's Claim. This enables performant algorithms to associate and disassociate groups and roles to and from Claims.
+
+```c#
+public class AccessControlEntry
+{
+    public Claim Claim { get; set; }
+    public IDictionary<int, bool> Groups { get; set; }
+    public IDictionary<int, bool> Roles { get; set; }
+}
+
+```
+
+#### Security Groups
+Each row of this table is representative of an AccessControlEntry.Groups dictionary.
+
+| Claim | G1 | G2 | G3 | ...
 | :--- | :--- | :--- | :--- | :---
-| 0001 | 0 | 1 | 1 | ...
+| Claim_1 | 0 | 1 | 1 | ...
 
-| Group | R1 | R2 | R3 | ... | R126
-| :--- | :--- | :--- | :--- | :--- | :---
-| G1 | 0 | 1 | 1 | ... | 0
 
-### Security Roles
-| Right1 | R1 | R2 | R3 | ...
+#### Security Roles
+Each row of this table is representative of an AccessControlEntry.Roles dictionary.
+
+| Claim | R1 | R2 | R3 | ...
 | :--- | :--- | :--- | :--- | :---
-| 0001 | 0 | 1 | 1 | ...
+| Claim_1 | 0 | 1 | 1 | ...
 
 ### Users
 | Right1 | R1 | R2 | R3 | ...
