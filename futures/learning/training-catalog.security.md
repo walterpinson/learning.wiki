@@ -38,7 +38,7 @@ The table below demonstrates this mapping.
 
 | Access Right | Access Level | Parameter | Scope | Privilege (BitMask )
 | :--- | :--- | :--- | :--- | :---
-| portal_training_catalog | View | - | 1| 0x00000000000000000000000000000001
+| portal_training_catalog | View | - | 1| 0x000000000000000<br>00000000000000001
 
 
 ### Claims Matrices
