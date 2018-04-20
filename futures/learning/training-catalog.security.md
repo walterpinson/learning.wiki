@@ -50,7 +50,7 @@ The matrices are actually maps / dictionaries that provide key access to AccessC
 public IDictionary<Guid, AccessControlEntry> AccessControlDictionary { get; set; }
 ```
 
-The AccessControlEntry in turn contains dictionaries that provide key access to Groups and Roles that are associated with the AccessControlEntry's Claim. This enables performant algorithms to associate and disassociate groups and roles to and from Claims.
+The AccessControlEntry in turn contains dictionaries that provide key access to Group and Role flags that indicate association with the AccessControlEntry's Claim. This enables performant algorithms to associate and disassociate groups and roles to and from Claims.
 
 ```c#
 public class AccessControlEntry
@@ -61,6 +61,14 @@ public class AccessControlEntry
 }
 
 ```
+
+If a Security Group is associated with a particular claim, the particular group flag at `AccessControlDictionary[ClaimId]` will be set to true.
+
+```c#
+AccessControlEntry.Groups[groupId] = true;
+```
+
+The result is a matrix where each vertex, representing an association of a Claim and a Security Group, is a flag set to true whenever the association exists.
 
 #### Security Groups
 Each row of this table is representative of an AccessControlEntry.Groups dictionary.
@@ -78,9 +86,8 @@ Each row of this table is representative of an AccessControlEntry.Roles dictiona
 | Claim_1 | 0 | 1 | 1 | ...
 
 ### Users
-| Right1 | R1 | R2 | R3 | ...
-| :--- | :--- | :--- | :--- | :---
-| 0001 | 0 | 1 | 1 | ...
+Each User has a collection of Security Groups to which it belongs.  A HashSet data structure is used to prevent duplicates in the groups collection.
+
 
 ### Legacy Rights to Permissions Mapping
 | Right | Level | Parameter | AuthZ Scope | AuthZ Privilege
